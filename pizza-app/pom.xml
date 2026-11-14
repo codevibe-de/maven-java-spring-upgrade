@@ -105,6 +105,8 @@
                 <configuration>
                     <failOnNoGitDirectory>false</failOnNoGitDirectory>
                     <failOnUnableToExtractRepoInfo>false</failOnUnableToExtractRepoInfo>
+                    <!-- local repository only, no remote to fetch from -->
+                    <offline>true</offline>
                 </configuration>
             </plugin>
             <!--
