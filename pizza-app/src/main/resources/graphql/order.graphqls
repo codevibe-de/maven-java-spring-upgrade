@@ -1,0 +1,42 @@
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# Operation Types
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+type Query {
+    products: [Product!]!
+    orders: [Order!]!
+    order(id: ID!): Order
+}
+
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# Data Types
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+type Order {
+    id: ID!
+    customer: Customer
+    totalPrice: Float!
+    estimatedTimeOfDelivery: String
+    status: String
+}
+
+type Customer {
+    id: ID!
+    fullName: String!
+    phoneNumber: String!
+    address: Address
+    orderCount: Int!
+}
+
+type Address {
+    street: String!
+    postalCode: String!
+    city: String!
+}
+
+type Product {
+    productId: String!
+    name: String!
+    price: Float!
+}

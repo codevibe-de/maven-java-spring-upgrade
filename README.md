@@ -1,0 +1,99 @@
+# Pizza – Leitanwendung „Java, Maven und Spring Update“
+
+## Worum es geht
+
+Diese Anwendung ist die Leitanwendung der Schulung „Java, Maven und Spring Update“. An den Tagen 1 bis 3 modernisiert die Gruppe sie Schritt für Schritt – jeder Schritt wird wie ein Merge Request besprochen.
+
+Der Stand in diesem Repository ist **absichtlich veraltet**: Java 11 als Sprachniveau, Spring Boot 2.7, Spring Security 5.7 im alten Stil, `javax.*`, springdoc 1.x und ein klassischer Maven-3-Multi-Modul-Build. Die Schwachstellen sind gezielt eingebaut und in [doc/PAIN-POINTS.md](doc/PAIN-POINTS.md) beschrieben – mit Fundstelle, Vorführ-Befehl und dem neuen Feature, das sie später löst. Ziel ist Java 25, Maven 4 und Spring Boot 4.
+
+Fachlich ist es ein Pizza-Lieferdienst: Produkte, Kunden, Bestellungen, Preisregeln (Rabatte, kostenlose Lieferung) und Lieferzeitschätzung, erreichbar über REST, GraphQL, eine Thymeleaf-Seite und einen Datei-Import.
+
+## Technik
+
+| Bereich | Stand |
+|---|---|
+| Java | Sprachniveau 11 (`maven.compiler.release=11`), gebaut und getestet mit JDK 17 |
+| Build | Maven 3.9.11 über den Maven Wrapper, Multi-Modul |
+| Spring Boot | 2.7.18 (`spring-boot-starter-parent`) |
+| Persistenz | Spring Data JPA, Hibernate 5.6, H2 in-memory, `schema.sql` |
+| Web | Spring MVC (REST), Thymeleaf, Spring for GraphQL 1.0, springdoc-openapi-ui 1.8.0 |
+| Sicherheit | Spring Security 5.7 mit `WebSecurityConfigurerAdapter` und `antMatchers`, HTTP Basic |
+| Sonstiges | Spring Integration (Datei-Import), Actuator, Bean Validation (`javax.validation`) |
+
+## Module
+
+| Modul | Inhalt |
+|---|---|
+| `pizza-parent` (Wurzel) | Eltern-POM: `<modules>`, `dependencyManagement` für die internen Module und Fremdbibliotheken, `pluginManagement`, die an alle Module vererbte antrun-Ausführung `print-build-info` |
+| `pizza-common` | gemeinsamer, Framework-armer Code: `ManagedException`, `ExceptionDto`, die Annotation `@LogExecutionTime` mit `LoggingAspect` (Pakete `pizza.common.*`) |
+| `pizza-importer` | CSV-Import für Produkte als Bibliothek: `ProductRequestData`, `ProductRequestDataCsvConverter` (jackson-dataformat-csv) |
+| `pizza-app` | die Spring-Boot-Anwendung mit der gesamten Fachlichkeit in **einem** Modul, nach Paketen geschnitten – Grundlage für Spring Modulith |
+
+Pakete in `pizza-app`: `product`, `customer`, `order`, `pricing`, `delivery`, `auth`, `security`, `web`, `integration`, `error`, `xtras` sowie im Wurzelpaket `PizzaApp`, `DataLoader`, `DataLoadRunner` und `LogicRunner`.
+
+Unter `src/slides/java/` liegt Code für die Folien. Er wird nicht kompiliert.
+
+## Bauen, testen, starten
+
+Voraussetzung ist ein JDK 17 (ein JDK 11 ist nicht nötig, der Compiler prüft das Java-11-API über `--release 11`).
+
+```bash
+export JAVA_HOME=$(/usr/libexec/java_home -v 17)   # macOS, sonst entsprechend
+
+./mvnw verify                          # alle Module bauen und testen
+./mvnw install                         # zusätzlich ins lokale Repository installieren
+./mvnw -pl pizza-app spring-boot:run   # Anwendung starten (Port 8080)
+```
+
+Wichtig: `./mvnw -pl pizza-app …` findet die Geschwister-Module `pizza-common` und `pizza-importer` nur im lokalen Repository. Vorher also einmal `./mvnw install` ausführen – auch das ist einer der Maven-3-Schmerzpunkte.
+
+Der Lieferzeit-Benchmark läuft ohne Spring:
+
+```bash
+./mvnw -q -pl pizza-app compile exec:java                      # 1.000 Bestellungen, 200 ms Latenz
+./mvnw -q -pl pizza-app compile exec:java -Dexec.args="200 50" # 200 Bestellungen, 50 ms Latenz
+```
+
+## Zugangsdaten
+
+Alle Endpunkte außer den unten als „offen“ markierten verlangen HTTP Basic.
+
+| Benutzer | Kennwort | Rolle |
+|---|---|---|
+| `admin` | `pwd` | `ROLE_ADMIN` |
+| `+49 123 456789` (Enrico Pallazzo) | `40302` | `ROLE_CUSTOMER` |
+| `+1 77 551237` (Elizabeth Magie) | `88776` | `ROLE_CUSTOMER` |
+
+Kunden melden sich mit ihrer Telefonnummer als Benutzername und ihrer Postleitzahl als Kennwort an. Die Beispieldaten legt `DataLoader.Sample` beim Start an (`app.data-loader=sample`, Alternativen `csv` und `none`).
+
+## Wichtige Endpunkte
+
+| Methode und Pfad | Zugriff | Zweck |
+|---|---|---|
+| `GET /orders/greeting` | offen | Begrüßungstext |
+| `GET /orders/offers` | offen | heutige Preisregeln als deutscher Text |
+| `GET /me` | offen | angemeldeter Benutzer |
+| `POST /orders` | Kunde | Bestellung aufgeben, Body `{"itemQuantities": {"P-11": 3}}` |
+| `GET /customers/{id}/orders` | Kunde | Bestellungen eines Kunden |
+| `GET /customers/{id}/orders/latest` | Kunde | letzte Bestellung eines Kunden |
+| `GET /products`, `GET /products/{id}` | Admin | Produkte |
+| `PUT /products` (`text/csv`) | Admin | alle Produkte per CSV ersetzen |
+| `GET /customers`, `GET /customers/{id}`, `POST /customers` | Admin | Kunden |
+| `GET /orders`, `GET /orders/{id}/tracking` | Admin | Bestellungen, Status mit Restzeit |
+| `GET /delivery/estimates` | Admin | Lieferzeitschätzung aller Bestellungen (Header `X-Correlation-Id` optional) |
+| `POST /graphql` | Admin | GraphQL: `products`, `orders`, `order(id)` |
+| `GET /web/products/{id}` | Admin | Produktseite (Thymeleaf) |
+| `GET /swagger-ui.html`, `GET /v3/api-docs` | Admin | OpenAPI (springdoc 1.x) |
+| `GET /actuator/health`, `GET /actuator/info` | Admin | Actuator |
+
+Beispielaufrufe stehen in [requests.http](requests.http).
+
+Bestellungen lassen sich auch als Datei aufgeben: eine JSON-Datei nach dem Muster von `pizza-app/data/template.json` als `pizza-app/data/order-<irgendwas>.json` ablegen. Spring Integration liest das Verzeichnis alle fünf Sekunden und löscht die Datei nach der Verarbeitung.
+
+## Herkunft
+
+Die Fachlichkeit stammt aus der Spring-Pizza-Schulungsanwendung (Stand Kapitel 180, Spring Boot 3.5, Java 17) und wurde für diese Schulung auf den Altstand zurückgebaut und um die Pakete `pricing` und `delivery` ergänzt.
+
+## Copyright
+
+Copyright https://www.codevibe.de – Thomas Auinger. Der Code ist für die Verwendung in einer Schulung von Codevibe oder einem Lizenznehmer bestimmt. Eine kommerzielle Weiterverwendung ganz oder in Teilen ist ohne Erlaubnis nicht gestattet.

@@ -1,0 +1,71 @@
+GET http://localhost:8080/products
+
+###
+
+GET http://localhost:8080/products/P-11
+
+###
+
+GET http://localhost:8080/customers
+
+###
+
+GET http://localhost:8080/orders
+
+###
+
+POST http://localhost:8080/orders
+Authorization: Basic KzQ5IDEyMyA0NTY3ODk6NDAzMDI=
+Content-Type: application/json
+
+{
+  "itemQuantities": {
+    "P-11": 3,
+    "P-12": 1
+  }
+}
+
+### log in as Customer with phone-number '+49 123 456789'
+
+GET http://localhost:8080/me
+Authorization: Basic KzQ5IDEyMyA0NTY3ODk6NDAzMDI=
+
+###
+
+GET http://localhost:8080/actuator/info
+Authorization: Basic YWRtaW46cHdk
+
+###
+
+GET http://localhost:8080/actuator/health
+Authorization: Basic YWRtaW46cHdk
+
+### today's offers (price rules, open)
+
+GET http://localhost:8080/orders/offers
+
+### latest order of customer 1 (as customer '+49 123 456789')
+
+GET http://localhost:8080/customers/1/orders/latest
+Authorization: Basic KzQ5IDEyMyA0NTY3ODk6NDAzMDI=
+
+### tracking of order 1 (admin)
+
+GET http://localhost:8080/orders/1/tracking
+Authorization: Basic YWRtaW46cHdk
+
+### delivery estimates for all orders (admin)
+
+GET http://localhost:8080/delivery/estimates
+Authorization: Basic YWRtaW46cHdk
+X-Correlation-Id: demo-123
+
+### GraphQL (admin)
+
+POST http://localhost:8080/graphql
+Authorization: Basic YWRtaW46cHdk
+Content-Type: application/json
+
+{
+  "query": "{ orders { id totalPrice status customer { fullName } } }"
+}

@@ -1,0 +1,24 @@
+# maven
+target/
+
+# intellij
+.idea/
+*.iml
+
+# eclipse
+bin/
+.project
+.classpath
+.settings/
+
+# vs code
+.vscode/
+
+# macOS
+.DS_Store
+
+# jenv
+.java-version
+
+# H2 TCP server data
+h2-data/
