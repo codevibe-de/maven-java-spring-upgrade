@@ -27,18 +27,16 @@ public final class PriceCalculator {
         BigDecimal fee = deliveryFee;
         for (PriceRule rule : rules) {
             switch (rule) {
-                case PercentageDiscount percentage -> {
-                    BigDecimal discount = goodsTotal.multiply(percentage.percent())
-                            .divide(HUNDRED, 4, RoundingMode.HALF_UP);
+                case PercentageDiscount(BigDecimal percent) -> {
+                    BigDecimal discount = goodsTotal.multiply(percent).divide(HUNDRED, 4, RoundingMode.HALF_UP);
                     goodsTotal = goodsTotal.subtract(discount);
                 }
-                case FixedAmountDiscount fixed ->
-                        goodsTotal = goodsTotal.subtract(fixed.amount()).max(BigDecimal.ZERO);
-                case FreeDelivery freeDelivery -> {
-                    // the minimum order value refers to the goods before any discount
-                    if (basePrice.compareTo(freeDelivery.minimumOrderValue()) >= 0) {
-                        fee = BigDecimal.ZERO;
-                    }
+                case FixedAmountDiscount(BigDecimal amount) ->
+                        goodsTotal = goodsTotal.subtract(amount).max(BigDecimal.ZERO);
+                // the minimum order value refers to the goods before any discount
+                case FreeDelivery(BigDecimal minimum) when basePrice.compareTo(minimum) >= 0 -> fee = BigDecimal.ZERO;
+                case FreeDelivery(BigDecimal minimum) -> {
+                    // minimum not reached: the delivery fee stays
                 }
             }
         }

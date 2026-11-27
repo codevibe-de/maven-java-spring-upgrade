@@ -24,14 +24,10 @@ public final class PriceRuleDescriber {
 
     public static String describe(PriceRule rule) {
         return switch (rule) {
-            case PercentageDiscount percentage -> percent(percentage.percent()) + " % Rabatt auf alle Produkte";
-            case FixedAmountDiscount fixed -> euro(fixed.amount()) + " Treuerabatt pro Bestellung";
-            case FreeDelivery freeDelivery -> {
-                if (freeDelivery.minimumOrderValue().signum() == 0) {
-                    yield "Lieferung immer kostenlos";
-                }
-                yield "Kostenlose Lieferung ab " + euro(freeDelivery.minimumOrderValue()) + " Bestellwert";
-            }
+            case PercentageDiscount(BigDecimal percent) -> percent(percent) + " % Rabatt auf alle Produkte";
+            case FixedAmountDiscount(BigDecimal amount) -> euro(amount) + " Treuerabatt pro Bestellung";
+            case FreeDelivery(BigDecimal minimum) when minimum.signum() == 0 -> "Lieferung immer kostenlos";
+            case FreeDelivery(BigDecimal minimum) -> "Kostenlose Lieferung ab " + euro(minimum) + " Bestellwert";
         };
     }
 
