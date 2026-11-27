@@ -22,6 +22,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
+        // @formatter:off - the indentation shows the structure of the old .and() chain
         http
                 .authorizeRequests()
                     .antMatchers(GET, WhoAmIController.ME_ENDPOINT).permitAll()
@@ -35,6 +36,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 .httpBasic()
                 .and()
                 .csrf().disable(); // DEV ONLY
+        // @formatter:on
     }
 
     @Bean

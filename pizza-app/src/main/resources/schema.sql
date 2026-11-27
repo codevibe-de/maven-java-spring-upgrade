@@ -13,7 +13,7 @@ CREATE TABLE products
     pk    VARCHAR(10) NOT NULL,
     name  VARCHAR(50) NOT NULL,
     price FLOAT       NOT NULL,
-    PRIMARY KEY (`pk`)
+    PRIMARY KEY (pk)
 );
 
 CREATE TABLE orders
@@ -23,20 +23,20 @@ CREATE TABLE orders
     total_price FLOAT NOT NULL,
     eta         TIMESTAMP,
     status      VARCHAR(20),
-    PRIMARY KEY (`id`)
+    PRIMARY KEY (id)
 );
 
 CREATE TABLE customers
 (
-    id LONG NOT NULL,
-    full_name VARCHAR2(100),
-    phone VARCHAR2(100),
-    street VARCHAR2(100),
+    id          LONG NOT NULL,
+    full_name   VARCHAR2(100),
+    phone       VARCHAR2(100),
+    street      VARCHAR2(100),
     postal_code VARCHAR2(100),
-    city VARCHAR2(100),
-    order_count INT NULL,
+    city        VARCHAR2(100),
+    order_count INT  NULL,
 
-    PRIMARY KEY (`id`)
+    PRIMARY KEY (id)
 );
 
 ALTER TABLE orders

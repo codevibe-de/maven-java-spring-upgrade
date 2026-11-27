@@ -29,7 +29,7 @@ import java.util.Map;
  */
 @Configuration
 @EnableIntegration
-@ConditionalOnProperty(name="app.integration.enabled", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(name = "app.integration.enabled", havingValue = "true", matchIfMissing = true)
 public class FileIntegrationConfig {
 
     //

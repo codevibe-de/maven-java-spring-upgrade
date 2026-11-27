@@ -10,24 +10,24 @@ Fachlich ist es ein Pizza-Lieferdienst: Produkte, Kunden, Bestellungen, Preisreg
 
 ## Technik
 
-| Bereich | Stand |
-|---|---|
-| Java | Sprachniveau 11 (`maven.compiler.release=11`), gebaut und getestet mit JDK 17 |
-| Build | Maven 3.9.11 über den Maven Wrapper, Multi-Modul |
-| Spring Boot | 2.7.18 (`spring-boot-starter-parent`) |
-| Persistenz | Spring Data JPA, Hibernate 5.6, H2 in-memory, `schema.sql` |
-| Web | Spring MVC (REST), Thymeleaf, Spring for GraphQL 1.0, springdoc-openapi-ui 1.8.0 |
-| Sicherheit | Spring Security 5.7 mit `WebSecurityConfigurerAdapter` und `antMatchers`, HTTP Basic |
-| Sonstiges | Spring Integration (Datei-Import), Actuator, Bean Validation (`javax.validation`) |
+| Bereich     | Stand                                                                                |
+|-------------|--------------------------------------------------------------------------------------|
+| Java        | Sprachniveau 11 (`maven.compiler.release=11`), gebaut und getestet mit JDK 17        |
+| Build       | Maven 3.9.11 über den Maven Wrapper, Multi-Modul                                     |
+| Spring Boot | 2.7.18 (`spring-boot-starter-parent`)                                                |
+| Persistenz  | Spring Data JPA, Hibernate 5.6, H2 in-memory, `schema.sql`                           |
+| Web         | Spring MVC (REST), Thymeleaf, Spring for GraphQL 1.0, springdoc-openapi-ui 1.8.0     |
+| Sicherheit  | Spring Security 5.7 mit `WebSecurityConfigurerAdapter` und `antMatchers`, HTTP Basic |
+| Sonstiges   | Spring Integration (Datei-Import), Actuator, Bean Validation (`javax.validation`)    |
 
 ## Module
 
-| Modul | Inhalt |
-|---|---|
+| Modul                   | Inhalt                                                                                                                                                                              |
+|-------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `pizza-parent` (Wurzel) | Eltern-POM: `<modules>`, `dependencyManagement` für die internen Module und Fremdbibliotheken, `pluginManagement`, die an alle Module vererbte antrun-Ausführung `print-build-info` |
-| `pizza-common` | gemeinsamer, Framework-armer Code: `ManagedException`, `ExceptionDto`, die Annotation `@LogExecutionTime` mit `LoggingAspect` (Pakete `pizza.common.*`) |
-| `pizza-importer` | CSV-Import für Produkte als Bibliothek: `ProductRequestData`, `ProductRequestDataCsvConverter` (jackson-dataformat-csv) |
-| `pizza-app` | die Spring-Boot-Anwendung mit der gesamten Fachlichkeit in **einem** Modul, nach Paketen geschnitten – Grundlage für Spring Modulith |
+| `pizza-common`          | gemeinsamer, Framework-armer Code: `ManagedException`, `ExceptionDto`, die Annotation `@LogExecutionTime` mit `LoggingAspect` (Pakete `pizza.common.*`)                             |
+| `pizza-importer`        | CSV-Import für Produkte als Bibliothek: `ProductRequestData`, `ProductRequestDataCsvConverter` (jackson-dataformat-csv)                                                             |
+| `pizza-app`             | die Spring-Boot-Anwendung mit der gesamten Fachlichkeit in **einem** Modul, nach Paketen geschnitten – Grundlage für Spring Modulith                                                |
 
 Pakete in `pizza-app`: `product`, `customer`, `order`, `pricing`, `delivery`, `auth`, `security`, `web`, `integration`, `error`, `xtras` sowie im Wurzelpaket `PizzaApp`, `DataLoader`, `DataLoadRunner` und `LogicRunner`.
 
@@ -58,33 +58,33 @@ Der Lieferzeit-Benchmark läuft ohne Spring:
 
 Alle Endpunkte außer den unten als „offen“ markierten verlangen HTTP Basic.
 
-| Benutzer | Kennwort | Rolle |
-|---|---|---|
-| `admin` | `pwd` | `ROLE_ADMIN` |
-| `+49 123 456789` (Enrico Pallazzo) | `40302` | `ROLE_CUSTOMER` |
-| `+1 77 551237` (Elizabeth Magie) | `88776` | `ROLE_CUSTOMER` |
+| Benutzer                           | Kennwort | Rolle           |
+|------------------------------------|----------|-----------------|
+| `admin`                            | `pwd`    | `ROLE_ADMIN`    |
+| `+49 123 456789` (Enrico Pallazzo) | `40302`  | `ROLE_CUSTOMER` |
+| `+1 77 551237` (Elizabeth Magie)   | `88776`  | `ROLE_CUSTOMER` |
 
 Kunden melden sich mit ihrer Telefonnummer als Benutzername und ihrer Postleitzahl als Kennwort an. Die Beispieldaten legt `DataLoader.Sample` beim Start an (`app.data-loader=sample`, Alternativen `csv` und `none`).
 
 ## Wichtige Endpunkte
 
-| Methode und Pfad | Zugriff | Zweck |
-|---|---|---|
-| `GET /orders/greeting` | offen | Begrüßungstext |
-| `GET /orders/offers` | offen | heutige Preisregeln als deutscher Text |
-| `GET /me` | offen | angemeldeter Benutzer |
-| `POST /orders` | Kunde | Bestellung aufgeben, Body `{"itemQuantities": {"P-11": 3}}` |
-| `GET /customers/{id}/orders` | Kunde | Bestellungen eines Kunden |
-| `GET /customers/{id}/orders/latest` | Kunde | letzte Bestellung eines Kunden |
-| `GET /products`, `GET /products/{id}` | Admin | Produkte |
-| `PUT /products` (`text/csv`) | Admin | alle Produkte per CSV ersetzen |
-| `GET /customers`, `GET /customers/{id}`, `POST /customers` | Admin | Kunden |
-| `GET /orders`, `GET /orders/{id}/tracking` | Admin | Bestellungen, Status mit Restzeit |
-| `GET /delivery/estimates` | Admin | Lieferzeitschätzung aller Bestellungen (Header `X-Correlation-Id` optional) |
-| `POST /graphql` | Admin | GraphQL: `products`, `orders`, `order(id)` |
-| `GET /web/products/{id}` | Admin | Produktseite (Thymeleaf) |
-| `GET /swagger-ui.html`, `GET /v3/api-docs` | Admin | OpenAPI (springdoc 1.x) |
-| `GET /actuator/health`, `GET /actuator/info` | Admin | Actuator |
+| Methode und Pfad                                           | Zugriff | Zweck                                                                       |
+|------------------------------------------------------------|---------|-----------------------------------------------------------------------------|
+| `GET /orders/greeting`                                     | offen   | Begrüßungstext                                                              |
+| `GET /orders/offers`                                       | offen   | heutige Preisregeln als deutscher Text                                      |
+| `GET /me`                                                  | offen   | angemeldeter Benutzer                                                       |
+| `POST /orders`                                             | Kunde   | Bestellung aufgeben, Body `{"itemQuantities": {"P-11": 3}}`                 |
+| `GET /customers/{id}/orders`                               | Kunde   | Bestellungen eines Kunden                                                   |
+| `GET /customers/{id}/orders/latest`                        | Kunde   | letzte Bestellung eines Kunden                                              |
+| `GET /products`, `GET /products/{id}`                      | Admin   | Produkte                                                                    |
+| `PUT /products` (`text/csv`)                               | Admin   | alle Produkte per CSV ersetzen                                              |
+| `GET /customers`, `GET /customers/{id}`, `POST /customers` | Admin   | Kunden                                                                      |
+| `GET /orders`, `GET /orders/{id}/tracking`                 | Admin   | Bestellungen, Status mit Restzeit                                           |
+| `GET /delivery/estimates`                                  | Admin   | Lieferzeitschätzung aller Bestellungen (Header `X-Correlation-Id` optional) |
+| `POST /graphql`                                            | Admin   | GraphQL: `products`, `orders`, `order(id)`                                  |
+| `GET /web/products/{id}`                                   | Admin   | Produktseite (Thymeleaf)                                                    |
+| `GET /swagger-ui.html`, `GET /v3/api-docs`                 | Admin   | OpenAPI (springdoc 1.x)                                                     |
+| `GET /actuator/health`, `GET /actuator/info`               | Admin   | Actuator                                                                    |
 
 Beispielaufrufe stehen in [requests.http](requests.http).
 
