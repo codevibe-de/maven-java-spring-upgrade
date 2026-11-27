@@ -10,15 +10,15 @@ Fachlich ist es ein Pizza-Lieferdienst: Produkte, Kunden, Bestellungen, Preisreg
 
 ## Technik
 
-| Bereich     | Stand                                                                                |
-|-------------|--------------------------------------------------------------------------------------|
-| Java        | Sprachniveau 11 (`maven.compiler.release=11`), gebaut und getestet mit JDK 17        |
-| Build       | Maven 4.0.0-rc-7 über den Maven Wrapper, Multi-Modul, POM-Modell 4.0.0               |
-| Spring Boot | 2.7.18 (`spring-boot-starter-parent`)                                                |
-| Persistenz  | Spring Data JPA, Hibernate 5.6, H2 in-memory, `schema.sql`                           |
-| Web         | Spring MVC (REST), Thymeleaf, Spring for GraphQL 1.0, springdoc-openapi-ui 1.8.0     |
-| Sicherheit  | Spring Security 5.7 mit `WebSecurityConfigurerAdapter` und `antMatchers`, HTTP Basic |
-| Sonstiges   | Spring Integration (Datei-Import), Actuator, Bean Validation (`javax.validation`)    |
+| Bereich     | Stand                                                                                                                       |
+|-------------|-----------------------------------------------------------------------------------------------------------------------------|
+| Java        | Sprachniveau 21 (`maven.compiler.release=21`), gebaut und getestet mit JDK 25; Ausgangsstand war Sprachniveau 11 mit JDK 17 |
+| Build       | Maven 4.0.0-rc-7 über den Maven Wrapper, Multi-Modul, POM-Modell 4.1.0                                                      |
+| Spring Boot | 2.7.18 (`spring-boot-starter-parent`)                                                                                       |
+| Persistenz  | Spring Data JPA, Hibernate 5.6, H2 in-memory, `schema.sql`                                                                  |
+| Web         | Spring MVC (REST), Thymeleaf, Spring for GraphQL 1.0, springdoc-openapi-ui 1.8.0                                            |
+| Sicherheit  | Spring Security 5.7 mit `WebSecurityConfigurerAdapter` und `antMatchers`, HTTP Basic                                        |
+| Sonstiges   | Spring Integration (Datei-Import), Actuator, Bean Validation (`javax.validation`)                                           |
 
 ## Module
 
@@ -36,10 +36,10 @@ Unter `src/slides/java/` liegt Code für die Folien. Er wird nicht kompiliert.
 
 ## Bauen, testen, starten
 
-Voraussetzung ist ein JDK 17 (ein JDK 11 ist nicht nötig, der Compiler prüft das Java-11-API über `--release 11`).
+Voraussetzung ist ein JDK 25. Das Sprachniveau bleibt 21, weil Spring Boot 2.7 (Spring Framework 5.3) Klassen mit `release` 25 nicht lesen kann.
 
 ```bash
-export JAVA_HOME=$(/usr/libexec/java_home -v 17)   # macOS, sonst entsprechend
+export JAVA_HOME=$(/usr/libexec/java_home -v 25)   # macOS, sonst entsprechend
 
 ./mvnw verify                          # alle Module bauen und testen
 ./mvnw install                         # zusätzlich ins lokale Repository installieren
