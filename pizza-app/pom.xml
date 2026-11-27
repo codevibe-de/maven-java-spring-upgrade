@@ -100,8 +100,8 @@
                 </configuration>
             </plugin>
             <!--
-              Writes target/build-info.txt for the inherited "print-build-info" execution of the parent.
-              Same phase, but declared in the child: Maven runs the inherited execution first.
+              Writes target/build-info.txt for the inherited "print-build-info" execution of the parent,
+              which runs in after:package.
             -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

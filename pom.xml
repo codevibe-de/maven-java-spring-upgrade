@@ -95,8 +95,9 @@
         <plugins>
             <!--
               Inherited by every module: prints the build info that a module may have written to
-              target/build-info.txt. Bound to the same phase as pizza-app's "write-build-info"
-              execution - and inherited executions run first, so this prints nothing or stale data.
+              target/build-info.txt. Bound to after:package, so it runs after pizza-app's
+              "write-build-info" execution in prepare-package; within the same phase, inherited
+              executions would run first.
             -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -104,7 +105,7 @@
                 <executions>
                     <execution>
                         <id>print-build-info</id>
-                        <phase>prepare-package</phase>
+                        <phase>after:package</phase>
                         <goals>
                             <goal>run</goal>
                         </goals>
