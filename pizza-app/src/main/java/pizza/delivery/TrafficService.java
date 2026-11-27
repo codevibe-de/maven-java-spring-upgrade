@@ -35,10 +35,11 @@ public class TrafficService {
             throw new IllegalStateException("No correlation id in RequestContext of thread " + Thread.currentThread().getName());
         }
 
-        String requestBody = "{\n" +
-                "  \"postalCode\": \"" + postalCode + "\",\n" +
-                "  \"correlationId\": \"" + correlationId + "\"\n" +
-                "}";
+        String requestBody = """
+                {
+                  "postalCode": "%s",
+                  "correlationId": "%s"
+                }""".formatted(postalCode, correlationId);
         LOG.trace("POST {}\n{}", TRAFFIC_API_URL, requestBody);
 
         try {

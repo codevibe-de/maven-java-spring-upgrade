@@ -15,10 +15,12 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
     List<Order> findByCustomerOrderByIdAsc(Customer customer);
 
-    @Query("SELECT new pizza.order.OrderRepository$OrderSummary(o.id, c.fullName) " +
-            "FROM Order o " +
-            "JOIN o.customer c " +
-            "WHERE c.id = :customerId")
+    @Query("""
+            SELECT new pizza.order.OrderRepository$OrderSummary(o.id, c.fullName)
+            FROM Order o
+            JOIN o.customer c
+            WHERE c.id = :customerId
+            """)
     List<OrderSummary> findOrderSummariesByCustomerId(Long customerId);
 
 

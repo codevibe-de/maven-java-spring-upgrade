@@ -132,11 +132,12 @@ class OrderRestControllerTest {
     @Test
     void placeOrder_withHandWrittenJson() throws Exception {
         // given
-        String json = "{\n" +
-                "  \"itemQuantities\": {\n" +
-                "    \"p1\": 3\n" +
-                "  }\n" +
-                "}";
+        String json = """
+                {
+                  "itemQuantities": {
+                    "p1": 3
+                  }
+                }""";
 
         // when
         ResultActions resultActions = this.mockMvc.perform(post(OrderRestController.PLACE_ORDER_ENDPOINT)

@@ -80,13 +80,15 @@ public class OrderService {
 
     @PostConstruct
     public void dumpConfiguration() {
-        LOG.debug("Using configuration:\n" +
-                        "- deliveryTimeInMinutes={}\n" +
-                        "- discountDays={}\n" +
-                        "- discountRate={}\n" +
-                        "- deliveryFee={}\n" +
-                        "- freeDeliveryFrom={}\n" +
-                        "- loyaltyDiscount={} (from {} orders)\n",
+        LOG.debug("""
+                Using configuration:
+                - deliveryTimeInMinutes={}
+                - discountDays={}
+                - discountRate={}
+                - deliveryFee={}
+                - freeDeliveryFrom={}
+                - loyaltyDiscount={} (from {} orders)
+                """,
                 deliveryTimeInMinutes, discountDays, discountRate, deliveryFee, freeDeliveryFrom,
                 loyaltyDiscount, loyaltyMinOrders);
     }
