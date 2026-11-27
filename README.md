@@ -24,8 +24,9 @@ Fachlich ist es ein Pizza-Lieferdienst: Produkte, Kunden, Bestellungen, Preisreg
 
 | Modul                   | Inhalt                                                                                                                                                                              |
 |-------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `pizza-parent` (Wurzel) | Eltern-POM: `<modules>`, `dependencyManagement` für die internen Module und Fremdbibliotheken, `pluginManagement`, die an alle Module vererbte antrun-Ausführung `print-build-info` |
+| `pizza-parent` (Wurzel) | Eltern-POM im Modell 4.1.0: Version als `${revision}`, `dependencyManagement` für Fremdbibliotheken, `pluginManagement`, die vererbte antrun-Ausführung `print-build-info`          |
 | `pizza-common`          | gemeinsamer, Framework-armer Code: `ManagedException`, `ExceptionDto`, die Annotation `@LogExecutionTime` mit `LoggingAspect` (Pakete `pizza.common.*`)                             |
+| `pizza-bom`             | BOM (`<packaging>bom</packaging>`) mit den Versionen von `pizza-common` und `pizza-importer` für Projekte, die sie nutzen                                                           |
 | `pizza-importer`        | CSV-Import für Produkte als Bibliothek: `ProductRequestData`, `ProductRequestDataCsvConverter` (jackson-dataformat-csv)                                                             |
 | `pizza-app`             | die Spring-Boot-Anwendung mit der gesamten Fachlichkeit in **einem** Modul, nach Paketen geschnitten – Grundlage für Spring Modulith                                                |
 
