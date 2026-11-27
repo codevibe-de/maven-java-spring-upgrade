@@ -24,7 +24,6 @@ class DeliveryTimeEstimatorTest {
 
     @AfterEach
     void tearDown() {
-        estimator.shutdown();
         RequestContext.clear();
     }
 
@@ -61,8 +60,8 @@ class DeliveryTimeEstimatorTest {
     }
 
     /**
-     * Shows the problem the manual copying in {@link DeliveryTimeEstimator} solves: a pooled
-     * thread does not see the ThreadLocal of the submitting thread.
+     * Shows the problem the manual copying in {@link DeliveryTimeEstimator} solves: another
+     * thread, pooled or virtual, does not see the ThreadLocal of the submitting thread.
      */
     @Test
     void plainExecutor_losesCorrelationId() throws Exception {

@@ -29,12 +29,10 @@ public class DeliveryBenchmark {
             List<DeliveryEstimate> estimates = estimator.estimateAll(requests);
             long durationMillis = (System.nanoTime() - start) / 1_000_000;
 
-            System.out.println("Estimated " + estimates.size() + " orders with "
-                    + DeliveryTimeEstimator.POOL_SIZE + " threads and " + latencyMillis
-                    + " ms latency in " + durationMillis + " ms");
+            System.out.println("Estimated " + estimates.size() + " orders with virtual threads and "
+                    + latencyMillis + " ms latency in " + durationMillis + " ms");
         } finally {
             RequestContext.clear();
-            estimator.shutdown();
         }
     }
 }
