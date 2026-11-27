@@ -17,12 +17,12 @@ public class DeliveryBenchmark {
         int orderCount = args.length > 0 ? Integer.parseInt(args[0]) : 1000;
         long latencyMillis = args.length > 1 ? Long.parseLong(args[1]) : 200L;
 
-        List<DeliveryRequest> requests = new ArrayList<DeliveryRequest>();
+        var requests = new ArrayList<DeliveryRequest>();
         for (int i = 0; i < orderCount; i++) {
             requests.add(new DeliveryRequest((long) i, String.valueOf(10000 + i * 7), 20));
         }
 
-        DeliveryTimeEstimator estimator = new DeliveryTimeEstimator(new TrafficService(latencyMillis));
+        var estimator = new DeliveryTimeEstimator(new TrafficService(latencyMillis));
         RequestContext.setCorrelationId(UUID.randomUUID().toString());
         try {
             long start = System.nanoTime();

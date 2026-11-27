@@ -15,7 +15,7 @@ public final class PriceRuleDescriber {
     }
 
     public static List<String> describeAll(List<PriceRule> rules) {
-        List<String> descriptions = new ArrayList<String>();
+        var descriptions = new ArrayList<String>();
         for (PriceRule rule : rules) {
             descriptions.add(describe(rule));
         }

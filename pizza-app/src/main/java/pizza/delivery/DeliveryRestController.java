@@ -31,7 +31,7 @@ public class DeliveryRestController {
      */
     @GetMapping(ESTIMATES_ENDPOINT)
     public List<DeliveryEstimate> getEstimates() {
-        List<DeliveryRequest> requests = new ArrayList<DeliveryRequest>();
+        var requests = new ArrayList<DeliveryRequest>();
         for (Order order : orderService.getOrders()) {
             Address address = order.getCustomer() == null ? null : order.getCustomer().getAddress();
             String postalCode = address == null ? null : address.getPostalCode();

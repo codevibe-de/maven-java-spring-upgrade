@@ -3,7 +3,6 @@ package pizza;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.io.ClassPathResource;
-import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StreamUtils;
 import pizza.customer.Address;
@@ -101,7 +100,7 @@ public abstract class DataLoader implements Runnable {
 
         @Override
         public void run() {
-            Resource resource = new ClassPathResource("products.csv");
+            var resource = new ClassPathResource("products.csv");
             try (InputStream in = resource.getInputStream()) {
                 StreamUtils.copyToString(in, StandardCharsets.UTF_8).lines()
                         .filter(line -> !line.isBlank())

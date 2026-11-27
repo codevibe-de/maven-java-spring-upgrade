@@ -50,7 +50,7 @@ public class FileIntegrationConfig {
     @InboundChannelAdapter(value = "fileChannel", poller = @Poller(fixedDelay = "5000"))
     @Profile("default | order")
     public MessageSource<File> fileReadingMessageSource() {
-        FileReadingMessageSource sourceReader = new FileReadingMessageSource();
+        var sourceReader = new FileReadingMessageSource();
         sourceReader.setDirectory(new File(FILE_DATA_DIR));
         sourceReader.setFilter(new SimplePatternFileListFilter("order*.json"));
         return sourceReader;

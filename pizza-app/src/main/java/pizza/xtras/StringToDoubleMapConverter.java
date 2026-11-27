@@ -14,7 +14,7 @@ public class StringToDoubleMapConverter implements Converter<String, Map<String,
 
     @Override
     public Map<String, Double> convert(String from) {
-        Map<String, Double> result = new HashMap<>();
+        var result = new HashMap<String, Double>();
         from = StringUtils.trimLeadingCharacter(from, '{');
         from = StringUtils.trimTrailingCharacter(from, '}');
         String[] data = from.split(",");

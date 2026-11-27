@@ -55,7 +55,7 @@ public class LogicRunner implements ApplicationRunner {
     }
 
     static <T> List<T> toList(Iterable<T> iterable) {
-        List<T> list = new ArrayList<T>();
+        var list = new ArrayList<T>();
         iterable.forEach(list::add);
         return list;
     }

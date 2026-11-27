@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.RestController;
 import pizza.importer.ProductRequestData;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @RestController
 @Profile("default | product | order")
@@ -61,7 +60,7 @@ public class ProductRestController {
         // in other code places
         List<Product> products = productDataList.stream()
                 .map(d -> new Product(d.getProductId(), d.getName(), d.getPrice()))
-                .collect(Collectors.toList());
+                .toList();
         this.productService.replaceAllProducts(products);
     }
 }

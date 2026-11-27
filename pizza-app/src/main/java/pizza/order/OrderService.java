@@ -143,7 +143,7 @@ public class OrderService {
      * The price rules valid right now for every customer, in the order they are applied.
      */
     public List<PriceRule> getCurrentPriceRules() {
-        List<PriceRule> rules = new ArrayList<PriceRule>();
+        var rules = new ArrayList<PriceRule>();
         double todaysDiscountRate = getTodaysDiscountRate();
         if (todaysDiscountRate > 0.0) {
             rules.add(new PercentageDiscount(BigDecimal.valueOf(todaysDiscountRate)));

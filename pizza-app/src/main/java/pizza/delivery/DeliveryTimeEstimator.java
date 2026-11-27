@@ -39,7 +39,7 @@ public class DeliveryTimeEstimator {
 
         // one virtual thread per task, never pooled; close() waits for all tasks
         try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
-            List<Future<DeliveryEstimate>> futures = new ArrayList<Future<DeliveryEstimate>>();
+            var futures = new ArrayList<Future<DeliveryEstimate>>();
             for (DeliveryRequest request : requests) {
                 futures.add(executor.submit(() -> {
                     // a fresh thread per task: no stale value to clear afterwards
@@ -48,7 +48,7 @@ public class DeliveryTimeEstimator {
                 }));
             }
 
-            List<DeliveryEstimate> estimates = new ArrayList<DeliveryEstimate>();
+            var estimates = new ArrayList<DeliveryEstimate>();
             for (Future<DeliveryEstimate> future : futures) {
                 try {
                     estimates.add(future.get());

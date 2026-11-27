@@ -24,7 +24,7 @@ public class PizzaApp {
     // required for making Thymeleaf print correct currency symbol
     @Bean
     public LocaleResolver localeResolver() {
-        SessionLocaleResolver sessionLocaleResolver = new SessionLocaleResolver();
+        var sessionLocaleResolver = new SessionLocaleResolver();
         sessionLocaleResolver.setDefaultLocale(Locale.GERMANY);
         return sessionLocaleResolver;
     }

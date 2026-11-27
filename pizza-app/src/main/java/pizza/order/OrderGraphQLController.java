@@ -8,7 +8,6 @@ import pizza.customer.Address;
 import pizza.customer.Customer;
 
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 /**
@@ -35,7 +34,7 @@ public class OrderGraphQLController {
     public List<Order> getAllOrders() {
         Iterable<Order> ordersIterable = orderService.getOrders();
         return StreamSupport.stream(ordersIterable.spliterator(), false)
-                .collect(Collectors.toList());
+                .toList();
     }
 
     /**

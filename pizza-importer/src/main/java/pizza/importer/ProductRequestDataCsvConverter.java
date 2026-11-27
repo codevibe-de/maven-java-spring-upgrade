@@ -34,7 +34,7 @@ public class ProductRequestDataCsvConverter
             Class<? extends List<ProductRequestData>> clazz,
             HttpInputMessage inputMessage
     ) throws IOException, HttpMessageNotReadableException {
-        CsvMapper csvMapper = new CsvMapper();
+        var csvMapper = new CsvMapper();
         CsvSchema schema = csvMapper.schemaFor(ProductRequestData.class)
                 .withHeader()
                 .withStrictHeaders(true)
