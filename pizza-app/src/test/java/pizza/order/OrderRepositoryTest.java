@@ -46,10 +46,10 @@ public class OrderRepositoryTest {
         // then
         assertThat(summaries).hasSize(2);
         assertThat(summaries)
-                .extracting(OrderRepository.OrderSummary::getOrderId)
+                .extracting(OrderRepository.OrderSummary::orderId)
                 .containsExactlyInAnyOrder(order1.getId(), order2.getId());
         assertThat(summaries)
-                .extracting(OrderRepository.OrderSummary::getCustomerFullName)
+                .extracting(OrderRepository.OrderSummary::customerFullName)
                 .containsOnly("John Doe");
     }
 }

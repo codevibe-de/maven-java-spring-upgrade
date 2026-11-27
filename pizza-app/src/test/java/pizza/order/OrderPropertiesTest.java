@@ -19,8 +19,8 @@ public class OrderPropertiesTest {
     @Test
     void properties() {
         assertThat(this.orderProperties).isNotNull();
-        assertThat(this.orderProperties.getDeliveryTimeInMinutes()).isEqualTo(33);
-        assertThat(this.orderProperties.getDiscountDays()).containsOnly("TUESDAY", "WEDNESDAY", "THURSDAY");
-        assertThat(this.orderProperties.getDiscountRate()).isEqualTo(1.23);
+        assertThat(this.orderProperties.deliveryTimeInMinutes()).isEqualTo(33);
+        assertThat(this.orderProperties.discountDays()).containsOnly("TUESDAY", "WEDNESDAY", "THURSDAY");
+        assertThat(this.orderProperties.discountRate()).isEqualTo(1.23);
     }
 }

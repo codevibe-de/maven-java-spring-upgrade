@@ -16,9 +16,9 @@ class ExceptionDtoTest {
         ExceptionDto dto = ExceptionDto.of(ex);
 
         // then
-        assertThat(dto.getStatus()).isEqualTo(HttpStatus.CONFLICT);
-        assertThat(dto.getType()).isEqualTo("ManagedException");
-        assertThat(dto.getMessage()).isEqualTo("already there");
+        assertThat(dto.status()).isEqualTo(HttpStatus.CONFLICT);
+        assertThat(dto.type()).isEqualTo("ManagedException");
+        assertThat(dto.message()).isEqualTo("already there");
         assertThat(dto).isEqualTo(new ExceptionDto(HttpStatus.CONFLICT, "ManagedException", "already there"));
     }
 }

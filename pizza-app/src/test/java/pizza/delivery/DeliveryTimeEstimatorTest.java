@@ -43,9 +43,9 @@ class DeliveryTimeEstimatorTest {
         assertThat(estimates).hasSize(50);
         for (int i = 0; i < estimates.size(); i++) {
             DeliveryEstimate estimate = estimates.get(i);
-            assertThat(estimate.getOrderId()).isEqualTo((long) i);
-            assertThat(estimate.getCorrelationId()).isEqualTo("test-123");
-            assertThat(estimate.getMinutes()).isBetween(20, 34);
+            assertThat(estimate.orderId()).isEqualTo((long) i);
+            assertThat(estimate.correlationId()).isEqualTo("test-123");
+            assertThat(estimate.minutes()).isBetween(20, 34);
         }
     }
 

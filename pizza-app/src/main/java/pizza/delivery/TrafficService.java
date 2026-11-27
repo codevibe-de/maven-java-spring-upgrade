@@ -57,27 +57,6 @@ public class TrafficService {
     /**
      * Answer of the traffic API.
      */
-    public static final class TrafficInfo {
-
-        private final int delayMinutes;
-        private final String correlationId;
-
-        public TrafficInfo(int delayMinutes, String correlationId) {
-            this.delayMinutes = delayMinutes;
-            this.correlationId = correlationId;
-        }
-
-        public int getDelayMinutes() {
-            return delayMinutes;
-        }
-
-        public String getCorrelationId() {
-            return correlationId;
-        }
-
-        @Override
-        public String toString() {
-            return "TrafficInfo{delayMinutes=" + delayMinutes + ", correlationId='" + correlationId + "'}";
-        }
+    public record TrafficInfo(int delayMinutes, String correlationId) {
     }
 }

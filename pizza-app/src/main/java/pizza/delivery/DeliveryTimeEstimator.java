@@ -26,11 +26,11 @@ public class DeliveryTimeEstimator {
     }
 
     public DeliveryEstimate estimate(DeliveryRequest request) {
-        TrafficService.TrafficInfo trafficInfo = trafficService.getTrafficInfo(request.getPostalCode());
+        TrafficService.TrafficInfo trafficInfo = trafficService.getTrafficInfo(request.postalCode());
         return new DeliveryEstimate(
-                request.getOrderId(),
-                request.getPreparationMinutes() + trafficInfo.getDelayMinutes(),
-                trafficInfo.getCorrelationId());
+                request.orderId(),
+                request.preparationMinutes() + trafficInfo.delayMinutes(),
+                trafficInfo.correlationId());
     }
 
     public List<DeliveryEstimate> estimateAll(List<DeliveryRequest> requests) {
