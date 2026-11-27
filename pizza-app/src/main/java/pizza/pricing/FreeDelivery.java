@@ -1,45 +1,19 @@
 package pizza.pricing;
 
 import java.math.BigDecimal;
-import java.util.Objects;
 
 /**
  * Waives the delivery fee once the goods total reaches a minimum order value.
+ * <p>
+ * The minimum order value is stored without trailing zeros, see {@link PercentageDiscount}.
  */
-public final class FreeDelivery implements PriceRule {
+public record FreeDelivery(BigDecimal minimumOrderValue) implements PriceRule {
 
-    private final BigDecimal minimumOrderValue;
-
-    public FreeDelivery(BigDecimal minimumOrderValue) {
+    public FreeDelivery {
         if (minimumOrderValue == null || minimumOrderValue.signum() < 0) {
             throw new IllegalArgumentException("minimumOrderValue must not be negative: " + minimumOrderValue);
         }
-        this.minimumOrderValue = minimumOrderValue;
-    }
-
-    public BigDecimal getMinimumOrderValue() {
-        return minimumOrderValue;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        FreeDelivery that = (FreeDelivery) o;
-        return minimumOrderValue.compareTo(that.minimumOrderValue) == 0;
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(minimumOrderValue.stripTrailingZeros());
-    }
-
-    @Override
-    public String toString() {
-        return "FreeDelivery{minimumOrderValue=" + minimumOrderValue + '}';
+        // plain notation: 20.00 becomes 20, not 2E+1
+        minimumOrderValue = new BigDecimal(minimumOrderValue.stripTrailingZeros().toPlainString());
     }
 }

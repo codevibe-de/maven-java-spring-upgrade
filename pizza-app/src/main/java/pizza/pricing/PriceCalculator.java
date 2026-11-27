@@ -28,15 +28,15 @@ public final class PriceCalculator {
         for (PriceRule rule : rules) {
             switch (rule) {
                 case PercentageDiscount percentage -> {
-                    BigDecimal discount = goodsTotal.multiply(percentage.getPercent())
+                    BigDecimal discount = goodsTotal.multiply(percentage.percent())
                             .divide(HUNDRED, 4, RoundingMode.HALF_UP);
                     goodsTotal = goodsTotal.subtract(discount);
                 }
                 case FixedAmountDiscount fixed ->
-                        goodsTotal = goodsTotal.subtract(fixed.getAmount()).max(BigDecimal.ZERO);
+                        goodsTotal = goodsTotal.subtract(fixed.amount()).max(BigDecimal.ZERO);
                 case FreeDelivery freeDelivery -> {
                     // the minimum order value refers to the goods before any discount
-                    if (basePrice.compareTo(freeDelivery.getMinimumOrderValue()) >= 0) {
+                    if (basePrice.compareTo(freeDelivery.minimumOrderValue()) >= 0) {
                         fee = BigDecimal.ZERO;
                     }
                 }

@@ -24,13 +24,13 @@ public final class PriceRuleDescriber {
 
     public static String describe(PriceRule rule) {
         return switch (rule) {
-            case PercentageDiscount percentage -> percent(percentage.getPercent()) + " % Rabatt auf alle Produkte";
-            case FixedAmountDiscount fixed -> euro(fixed.getAmount()) + " Treuerabatt pro Bestellung";
+            case PercentageDiscount percentage -> percent(percentage.percent()) + " % Rabatt auf alle Produkte";
+            case FixedAmountDiscount fixed -> euro(fixed.amount()) + " Treuerabatt pro Bestellung";
             case FreeDelivery freeDelivery -> {
-                if (freeDelivery.getMinimumOrderValue().signum() == 0) {
+                if (freeDelivery.minimumOrderValue().signum() == 0) {
                     yield "Lieferung immer kostenlos";
                 }
-                yield "Kostenlose Lieferung ab " + euro(freeDelivery.getMinimumOrderValue()) + " Bestellwert";
+                yield "Kostenlose Lieferung ab " + euro(freeDelivery.minimumOrderValue()) + " Bestellwert";
             }
         };
     }

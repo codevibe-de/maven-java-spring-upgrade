@@ -1,45 +1,19 @@
 package pizza.pricing;
 
 import java.math.BigDecimal;
-import java.util.Objects;
 
 /**
  * Reduces the goods total by a fixed amount, e.g. for loyal customers.
+ * <p>
+ * The amount is stored without trailing zeros, see {@link PercentageDiscount}.
  */
-public final class FixedAmountDiscount implements PriceRule {
+public record FixedAmountDiscount(BigDecimal amount) implements PriceRule {
 
-    private final BigDecimal amount;
-
-    public FixedAmountDiscount(BigDecimal amount) {
+    public FixedAmountDiscount {
         if (amount == null || amount.signum() < 0) {
             throw new IllegalArgumentException("amount must not be negative: " + amount);
         }
-        this.amount = amount;
-    }
-
-    public BigDecimal getAmount() {
-        return amount;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        FixedAmountDiscount that = (FixedAmountDiscount) o;
-        return amount.compareTo(that.amount) == 0;
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(amount.stripTrailingZeros());
-    }
-
-    @Override
-    public String toString() {
-        return "FixedAmountDiscount{amount=" + amount + '}';
+        // plain notation: 20.00 becomes 20, not 2E+1
+        amount = new BigDecimal(amount.stripTrailingZeros().toPlainString());
     }
 }
