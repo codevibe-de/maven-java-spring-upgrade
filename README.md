@@ -13,7 +13,7 @@ Fachlich ist es ein Pizza-Lieferdienst: Produkte, Kunden, Bestellungen, Preisreg
 | Bereich     | Stand                                                                                |
 |-------------|--------------------------------------------------------------------------------------|
 | Java        | Sprachniveau 11 (`maven.compiler.release=11`), gebaut und getestet mit JDK 17        |
-| Build       | Maven 3.9.11 über den Maven Wrapper, Multi-Modul                                     |
+| Build       | Maven 4.0.0-rc-7 über den Maven Wrapper, Multi-Modul, POM-Modell 4.0.0               |
 | Spring Boot | 2.7.18 (`spring-boot-starter-parent`)                                                |
 | Persistenz  | Spring Data JPA, Hibernate 5.6, H2 in-memory, `schema.sql`                           |
 | Web         | Spring MVC (REST), Thymeleaf, Spring for GraphQL 1.0, springdoc-openapi-ui 1.8.0     |
@@ -45,7 +45,7 @@ export JAVA_HOME=$(/usr/libexec/java_home -v 17)   # macOS, sonst entsprechend
 ./mvnw -pl pizza-app spring-boot:run   # Anwendung starten (Port 8080)
 ```
 
-Wichtig: `./mvnw -pl pizza-app …` findet die Geschwister-Module `pizza-common` und `pizza-importer` nur im lokalen Repository. Vorher also einmal `./mvnw install` ausführen – auch das ist einer der Maven-3-Schmerzpunkte.
+Mit Maven 4 findet `./mvnw -pl pizza-app …` die Geschwister-Module `pizza-common` und `pizza-importer` im Projekt-Repository `.mvn/target/project-local-repo`, das jeder Build bis `package` füllt; `install` ist dafür nicht mehr nötig. `./mvnw clean` leert es, danach einmal `./mvnw package` ausführen oder `-am` angeben. Mit Maven 3 standen die Geschwister nur im lokalen Repository, ohne `./mvnw install` schlug `-pl` fehl.
 
 Der Lieferzeit-Benchmark läuft ohne Spring:
 
