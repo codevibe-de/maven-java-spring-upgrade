@@ -32,7 +32,6 @@ public final class PriceRuleDescriber {
                 }
                 yield "Kostenlose Lieferung ab " + euro(freeDelivery.getMinimumOrderValue()) + " Bestellwert";
             }
-            default -> throw new IllegalArgumentException("Unknown price rule: " + rule);
         };
     }
 

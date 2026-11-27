@@ -40,7 +40,6 @@ public final class PriceCalculator {
                         fee = BigDecimal.ZERO;
                     }
                 }
-                default -> throw new IllegalArgumentException("Unknown price rule: " + rule);
             }
         }
         return goodsTotal.add(fee).setScale(2, RoundingMode.HALF_UP);
