@@ -181,7 +181,7 @@ public class OrderService {
         if (orders.isEmpty()) {
             throw new OrderNotFoundException("No orders for customer id: " + customerId);
         }
-        return orders.get(orders.size() - 1);
+        return orders.getLast();
     }
 
     public OrderTracking getTracking(Long orderId) {
