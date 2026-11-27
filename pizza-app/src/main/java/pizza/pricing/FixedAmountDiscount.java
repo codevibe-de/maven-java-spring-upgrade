@@ -22,11 +22,6 @@ public final class FixedAmountDiscount implements PriceRule {
     }
 
     @Override
-    public <R> R accept(PriceRuleVisitor<R> visitor) {
-        return visitor.visitFixedAmountDiscount(this);
-    }
-
-    @Override
     public boolean equals(Object o) {
         if (this == o) {
             return true;

@@ -1,10 +1,7 @@
 package pizza.pricing;
 
 /**
- * A rule that changes the price of an order. New operations on rules are added as
- * {@link PriceRuleVisitor} implementations, so the rule classes themselves stay untouched.
+ * A rule that changes the price of an order.
  */
 public interface PriceRule {
-
-    <R> R accept(PriceRuleVisitor<R> visitor);
 }

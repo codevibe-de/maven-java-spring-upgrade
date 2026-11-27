@@ -22,11 +22,6 @@ public final class FreeDelivery implements PriceRule {
     }
 
     @Override
-    public <R> R accept(PriceRuleVisitor<R> visitor) {
-        return visitor.visitFreeDelivery(this);
-    }
-
-    @Override
     public boolean equals(Object o) {
         if (this == o) {
             return true;

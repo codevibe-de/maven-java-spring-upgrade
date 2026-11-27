@@ -22,11 +22,6 @@ public final class PercentageDiscount implements PriceRule {
     }
 
     @Override
-    public <R> R accept(PriceRuleVisitor<R> visitor) {
-        return visitor.visitPercentageDiscount(this);
-    }
-
-    @Override
     public boolean equals(Object o) {
         if (this == o) {
             return true;
