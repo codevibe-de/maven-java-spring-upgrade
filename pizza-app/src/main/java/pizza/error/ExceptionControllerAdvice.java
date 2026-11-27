@@ -34,19 +34,14 @@ public class ExceptionControllerAdvice {
      */
     @ExceptionHandler({OrderNotFoundException.class, IllegalStateException.class, IllegalArgumentException.class})
     public ResponseEntity<ExceptionDto> handleOtherExceptions(RuntimeException ex) {
-        HttpStatus status;
-        if (ex instanceof OrderNotFoundException) {
-            status = HttpStatus.NOT_FOUND;
-        } else if (ex instanceof IllegalStateException) {
-            IllegalStateException ise = (IllegalStateException) ex;
-            status = ise.getCause() instanceof InterruptedException
-                    ? HttpStatus.SERVICE_UNAVAILABLE
-                    : HttpStatus.CONFLICT;
-        } else if (ex instanceof IllegalArgumentException) {
-            status = HttpStatus.BAD_REQUEST;
-        } else {
-            status = HttpStatus.INTERNAL_SERVER_ERROR;
-        }
+        HttpStatus status = switch (ex) {
+            case OrderNotFoundException notFound -> HttpStatus.NOT_FOUND;
+            case IllegalStateException ise when ise.getCause() instanceof InterruptedException ->
+                    HttpStatus.SERVICE_UNAVAILABLE;
+            case IllegalStateException ise -> HttpStatus.CONFLICT;
+            case IllegalArgumentException iae -> HttpStatus.BAD_REQUEST;
+            default -> HttpStatus.INTERNAL_SERVER_ERROR;
+        };
         return new ResponseEntity<>(ExceptionDto.of(status, ex), status);
     }
 }

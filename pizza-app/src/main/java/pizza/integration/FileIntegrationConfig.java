@@ -62,8 +62,7 @@ public class FileIntegrationConfig {
     @Profile("default | order")
     public MessageHandler fileWritingMessageHandler(ObjectMapper jsonMapper, OrderService orderService) {
         return msg -> {
-            if (msg.getPayload() instanceof File) {
-                File file = (File) msg.getPayload();
+            if (msg.getPayload() instanceof File file) {
                 LOG.debug("Handling message for order file: " + file.getAbsolutePath());
                 try {
                     OrderFileRequest orderFileRequest = jsonMapper.readValue(file, OrderFileRequest.class);
