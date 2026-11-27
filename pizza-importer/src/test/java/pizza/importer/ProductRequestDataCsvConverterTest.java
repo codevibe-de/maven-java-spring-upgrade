@@ -35,14 +35,11 @@ class ProductRequestDataCsvConverterTest {
     }
 
     /**
-     * Documents the version mix this module runs with: the CSV module is pinned to 2.11.4 while
-     * Spring Boot manages jackson-databind 2.13.x.
+     * The CSV module and jackson-databind come from the same jackson-bom, so their versions match.
      */
     @Test
-    void runsWithMixedJacksonVersions() {
+    void runsWithConsistentJacksonVersions() {
         Assertions.assertThat(com.fasterxml.jackson.dataformat.csv.PackageVersion.VERSION.toString())
-                .isEqualTo("2.11.4");
-        Assertions.assertThat(PackageVersion.VERSION.getMinorVersion())
-                .isEqualTo(13);
+                .isEqualTo(PackageVersion.VERSION.toString());
     }
 }

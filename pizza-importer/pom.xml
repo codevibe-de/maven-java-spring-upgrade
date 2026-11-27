@@ -24,15 +24,10 @@
             <artifactId>spring-web</artifactId>
         </dependency>
 
-        <!--
-          Pinned years ago "because the CSV import broke once". Spring Boot manages Jackson 2.13.x,
-          so this module now mixes jackson-dataformat-csv 2.11.4 with jackson-databind 2.13.x.
-          See: ./mvnw dependency:tree -Dverbose -Dincludes=com.fasterxml.jackson.*
-        -->
+        <!-- version managed by jackson-bom, imported by spring-boot-dependencies -->
         <dependency>
             <groupId>com.fasterxml.jackson.dataformat</groupId>
             <artifactId>jackson-dataformat-csv</artifactId>
-            <version>2.11.4</version>
         </dependency>
 
         <dependency>
