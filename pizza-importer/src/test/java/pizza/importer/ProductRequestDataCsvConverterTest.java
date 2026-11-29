@@ -1,6 +1,6 @@
 package pizza.importer;
 
-import com.fasterxml.jackson.databind.cfg.PackageVersion;
+import tools.jackson.databind.cfg.PackageVersion;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -39,7 +39,7 @@ class ProductRequestDataCsvConverterTest {
      */
     @Test
     void runsWithConsistentJacksonVersions() {
-        Assertions.assertThat(com.fasterxml.jackson.dataformat.csv.PackageVersion.VERSION.toString())
+        Assertions.assertThat(tools.jackson.dataformat.csv.PackageVersion.VERSION.toString())
                 .isEqualTo(PackageVersion.VERSION.toString());
     }
 }

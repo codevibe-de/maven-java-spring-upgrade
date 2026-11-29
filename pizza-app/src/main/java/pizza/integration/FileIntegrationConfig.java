@@ -1,6 +1,6 @@
 package pizza.integration;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -18,9 +18,9 @@ import org.springframework.integration.file.filters.SimplePatternFileListFilter;
 import org.springframework.messaging.MessageChannel;
 import org.springframework.messaging.MessageHandler;
 import pizza.order.OrderService;
+import tools.jackson.core.JacksonException;
 
 import java.io.File;
-import java.io.IOException;
 import java.util.Map;
 
 /**
@@ -70,7 +70,7 @@ public class FileIntegrationConfig {
                             orderFileRequest.phoneNumber,
                             orderFileRequest.productQuantities
                     );
-                } catch (IOException e) {
+                } catch (JacksonException e) {
                     e.printStackTrace();
                 } finally {
                     if (!file.delete()) {
