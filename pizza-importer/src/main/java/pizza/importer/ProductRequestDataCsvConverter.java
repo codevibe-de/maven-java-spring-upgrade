@@ -29,6 +29,15 @@ public class ProductRequestDataCsvConverter
         return true;
     }
 
+    /**
+     * Read only: without this, the converter would claim every response, because {@link #supports}
+     * accepts every class and custom converters come before the default ones.
+     */
+    @Override
+    public boolean canWrite(Class<?> clazz, MediaType mediaType) {
+        return false;
+    }
+
     @Override
     public List<ProductRequestData> readInternal(
             Class<? extends List<ProductRequestData>> clazz,

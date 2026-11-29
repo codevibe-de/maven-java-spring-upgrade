@@ -1,17 +1,15 @@
 package pizza.web;
 
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.converter.HttpMessageConverter;
+import org.springframework.http.converter.HttpMessageConverters;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import pizza.importer.ProductRequestDataCsvConverter;
-
-import java.util.List;
 
 @Configuration
 public class MvcConfig implements WebMvcConfigurer {
 
     @Override
-    public void extendMessageConverters(List<HttpMessageConverter<?>> converters) {
-        converters.add(new ProductRequestDataCsvConverter());
+    public void configureMessageConverters(HttpMessageConverters.ServerBuilder builder) {
+        builder.addCustomConverter(new ProductRequestDataCsvConverter());
     }
 }
