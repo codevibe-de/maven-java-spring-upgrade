@@ -32,7 +32,13 @@ Fachlich ist es ein Pizza-Lieferdienst: Produkte, Kunden, Bestellungen, Preisreg
 
 Pakete in `pizza-app`: `product`, `customer`, `order`, `pricing`, `delivery`, `auth`, `security`, `web`, `integration`, `error`, `xtras` sowie im Wurzelpaket `PizzaApp`, `DataLoader`, `DataLoadRunner` und `LogicRunner`.
 
-Unter `src/slides/java/` liegt Code für die Folien. Er wird nicht kompiliert.
+Unter `src/slides/` liegt Code für die Folien zu Tag 2: alles nach Java 21, was die Leitanwendung mit Spring Boot 2.7 noch nicht nutzen kann (Scoped Values, Structured Concurrency, Stream Gatherers, `_`, Markdown-Javadoc, Module Import Declarations, Compact Source Files, Flexible Constructor Bodies, primitive Typen in Patterns), und die Schnipsel für das Quiz. Es ist ein eigenes Maven-Projekt ohne Parent und ohne Spring, kein Subprojekt von `pizza-parent`, und braucht genau ein JDK 25: Preview-Features gehen nur mit dem Release des laufenden JDK. In IntelliJ `src/slides/pom.xml` mit „Add as Maven Project“ dazunehmen.
+
+```bash
+./mvnw -f src/slides/pom.xml compile
+java --enable-preview -cp src/slides/target/classes slides.concurrency.DeliveryEstimates
+java src/slides/java/OrderReport.java   # Compact Source File direkt aus dem Quelltext
+```
 
 ## Bauen, testen, starten
 
