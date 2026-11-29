@@ -23,7 +23,7 @@ public class WebSecurityConfig {
 
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        // @formatter:off - the indentation shows the structure of the old .and() chain
+        // @formatter:off
         http
                 .authorizeHttpRequests(requests -> requests
                         .requestMatchers(GET, WhoAmIController.ME_ENDPOINT).permitAll()
@@ -34,8 +34,8 @@ public class WebSecurityConfig {
                         .requestMatchers(GET, OrderRestController.GET_LATEST_FOR_CUSTOMER_ENDPOINT).hasRole("CUSTOMER")
                         .anyRequest().hasRole("ADMIN"))
                 .httpBasic(withDefaults())
-                .csrf(csrf -> csrf.disable());
-        return http.build(); // DEV ONLY
+                .csrf(csrf -> csrf.disable()); // DEV ONLY
+        return http.build();
         // @formatter:on
     }
 

@@ -36,11 +36,6 @@
                 <version>${springdoc.version}</version>
             </dependency>
             <dependency>
-                <groupId>org.springdoc</groupId>
-                <artifactId>springdoc-openapi-ui</artifactId>
-                <version>1.8.0</version>
-            </dependency>
-            <dependency>
                 <groupId>io.swagger.core.v3</groupId>
                 <artifactId>swagger-annotations-jakarta</artifactId>
                 <version>${swagger-annotations.version}</version>
@@ -49,11 +44,6 @@
                 <groupId>com.github.freva</groupId>
                 <artifactId>ascii-table</artifactId>
                 <version>${ascii-table.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.swagger.core.v3</groupId>
-                <artifactId>swagger-annotations</artifactId>
-                <version>2.2.20</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -80,10 +70,6 @@
                         <mainClass>pizza.delivery.DeliveryBenchmark</mainClass>
                     </configuration>
                 </plugin>
-                <!--
-                  Spring Boot 2.7 manages install 2.5.2 and deploy 2.8.2. With these, Maven 4 publishes
-                  the build POM (model 4.1.0) as the main POM; from 3.x on it is the consumer POM.
-                -->
             </plugins>
         </pluginManagement>
 
