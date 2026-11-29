@@ -75,6 +75,29 @@
 
         <plugins>
             <!--
+              Mockito 5 attaches its inline mock maker as a Java agent at runtime, which JDK 21+ warns
+              about (JEP 451). Load it at JVM start instead: the properties goal provides the jar path.
+              Every jar module has spring-boot-starter-test and thus mockito-core.
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>properties</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>-javaagent:${org.mockito:mockito-core:jar}</argLine>
+                </configuration>
+            </plugin>
+            <!--
               Inherited by every module: prints the build info that a module may have written to
               target/build-info.txt. Bound to after:package, so it runs after pizza-app's
               "write-build-info" execution in prepare-package; within the same phase, inherited
