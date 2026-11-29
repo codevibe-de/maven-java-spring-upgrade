@@ -16,7 +16,9 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.httpBasic;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
@@ -61,6 +63,26 @@ public class ProductRestControllerTest {
         assertThat(dataList.get(0).getName()).isEqualTo("Coca Cola");
         assertThat(dataList.get(0).getPrice()).isEqualTo(1.99);
         assertThat(dataList.get(0)).hasFieldOrPropertyWithValue("productId", "ABC-123");
+    }
+
+    /**
+     * The shop front end of the customer calls the product list with a trailing slash.
+     */
+    @Test
+    void getProductsWithTrailingSlash() throws Exception {
+        // given
+        Mockito.when(productRepository.findAll())
+                .thenReturn(List.of(new Product("P-11", "Pizza Margherita", 7.5)));
+
+        // when
+        ResultActions resultActions = this.mockMvc
+                .perform(get(ProductRestController.GET_MANY_ENDPOINT + "/")
+                        .with(httpBasic("admin", "pwd")));
+
+        // then
+        resultActions
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].productId").value("P-11"));
     }
 
 }
