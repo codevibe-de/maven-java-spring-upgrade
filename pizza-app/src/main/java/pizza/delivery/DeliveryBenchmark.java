@@ -23,16 +23,13 @@ public class DeliveryBenchmark {
         }
 
         var estimator = new DeliveryTimeEstimator(new TrafficService(latencyMillis));
-        RequestContext.setCorrelationId(UUID.randomUUID().toString());
-        try {
+        ScopedValue.where(RequestContext.CORRELATION_ID, UUID.randomUUID().toString()).run(() -> {
             long start = System.nanoTime();
             List<DeliveryEstimate> estimates = estimator.estimateAll(requests);
             long durationMillis = (System.nanoTime() - start) / 1_000_000;
 
             System.out.println("Estimated " + estimates.size() + " orders with virtual threads and "
                     + latencyMillis + " ms latency in " + durationMillis + " ms");
-        } finally {
-            RequestContext.clear();
-        }
+        });
     }
 }

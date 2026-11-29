@@ -28,12 +28,17 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
         if (correlationId == null || correlationId.isBlank()) {
             correlationId = UUID.randomUUID().toString();
         }
-        RequestContext.setCorrelationId(correlationId);
         response.setHeader(HEADER, correlationId);
         try {
-            filterChain.doFilter(request, response);
-        } finally {
-            RequestContext.clear();
+            ScopedValue.where(RequestContext.CORRELATION_ID, correlationId).call(() -> {
+                filterChain.doFilter(request, response);
+                return null;
+            });
+        } catch (IOException | ServletException | RuntimeException e) {
+            throw e;
+        } catch (Exception e) {
+            // doFilter throws nothing else; call() only declares the common supertype
+            throw new IllegalStateException(e);
         }
     }
 }

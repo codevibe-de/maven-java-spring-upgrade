@@ -1,6 +1,5 @@
 package pizza.delivery;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -22,22 +21,17 @@ class DeliveryTimeEstimatorTest {
         estimator = new DeliveryTimeEstimator(new TrafficService(5));
     }
 
-    @AfterEach
-    void tearDown() {
-        RequestContext.clear();
-    }
-
     @Test
-    void estimateAll_copiesCorrelationIdToWorkerThreads() {
+    void estimateAll_bindsCorrelationIdInWorkerThreads() {
         // given
-        RequestContext.setCorrelationId("test-123");
         List<DeliveryRequest> requests = new ArrayList<DeliveryRequest>();
         for (int i = 0; i < 50; i++) {
             requests.add(new DeliveryRequest((long) i, "9707" + (i % 10), 20));
         }
 
         // when
-        List<DeliveryEstimate> estimates = estimator.estimateAll(requests);
+        List<DeliveryEstimate> estimates = ScopedValue.where(RequestContext.CORRELATION_ID, "test-123")
+                .call(() -> estimator.estimateAll(requests));
 
         // then
         assertThat(estimates).hasSize(50);
@@ -51,27 +45,25 @@ class DeliveryTimeEstimatorTest {
 
     @Test
     void estimate_isDeterministic() {
-        RequestContext.setCorrelationId("abc");
+        var request = new DeliveryRequest(1L, "97070", 20);
+        var abc = ScopedValue.where(RequestContext.CORRELATION_ID, "abc");
 
-        DeliveryEstimate first = estimator.estimate(new DeliveryRequest(1L, "97070", 20));
-        DeliveryEstimate second = estimator.estimate(new DeliveryRequest(1L, "97070", 20));
+        DeliveryEstimate first = abc.call(() -> estimator.estimate(request));
+        DeliveryEstimate second = abc.call(() -> estimator.estimate(request));
 
         assertThat(first).isEqualTo(second);
     }
 
     /**
-     * Shows the problem the manual copying in {@link DeliveryTimeEstimator} solves: another
-     * thread, pooled or virtual, does not see the ThreadLocal of the submitting thread.
+     * Shows why {@link DeliveryTimeEstimator} binds the value again per task: a thread of an
+     * ExecutorService, pooled or virtual, does not inherit the scoped value of the submitting call.
      */
     @Test
     void plainExecutor_losesCorrelationId() throws Exception {
-        RequestContext.setCorrelationId("lost");
-        ExecutorService executor = Executors.newSingleThreadExecutor();
-        try {
-            Future<String> seenByWorker = executor.submit(RequestContext::getCorrelationId);
+        try (ExecutorService executor = Executors.newSingleThreadExecutor()) {
+            Future<String> seenByWorker = ScopedValue.where(RequestContext.CORRELATION_ID, "lost")
+                    .call(() -> executor.submit(RequestContext::getCorrelationId));
             assertThat(seenByWorker.get()).isNull();
-        } finally {
-            executor.shutdown();
         }
     }
 

@@ -34,18 +34,16 @@ public class DeliveryTimeEstimator {
     }
 
     public List<DeliveryEstimate> estimateAll(List<DeliveryRequest> requests) {
-        // the virtual threads do not see the caller's ThreadLocal - copy it by hand
+        // an ExecutorService does not inherit scoped values - bind the caller's value per task
         String correlationId = RequestContext.getCorrelationId();
 
         // one virtual thread per task, never pooled; close() waits for all tasks
         try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
             var futures = new ArrayList<Future<DeliveryEstimate>>();
             for (DeliveryRequest request : requests) {
-                futures.add(executor.submit(() -> {
-                    // a fresh thread per task: no stale value to clear afterwards
-                    RequestContext.setCorrelationId(correlationId);
-                    return estimate(request);
-                }));
+                futures.add(executor.submit(() -> ScopedValue
+                        .where(RequestContext.CORRELATION_ID, correlationId)
+                        .call(() -> estimate(request))));
             }
 
             var estimates = new ArrayList<DeliveryEstimate>();

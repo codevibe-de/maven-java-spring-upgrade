@@ -25,9 +25,9 @@ public class TrafficService {
      * Returns the expected traffic delay in minutes for the given postal code.
      * <p>
      * The remote API requires the correlation id of the original request, which is taken from
-     * the {@link RequestContext} of the calling thread.
+     * the {@link RequestContext}, bound for the current call.
      *
-     * @throws IllegalStateException if the calling thread has no correlation id
+     * @throws IllegalStateException if no correlation id is bound
      */
     public TrafficInfo getTrafficInfo(String postalCode) {
         String correlationId = RequestContext.getCorrelationId();
