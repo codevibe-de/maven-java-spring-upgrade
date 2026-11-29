@@ -20,6 +20,10 @@
             <groupId>de.codevibe.pizza</groupId>
             <artifactId>pizza-importer</artifactId>
         </dependency>
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+        </dependency>
 
         <!-- spring boot -->
         <dependency>
@@ -58,7 +62,7 @@
         <!-- third party -->
         <dependency>
             <groupId>org.springdoc</groupId>
-            <artifactId>springdoc-openapi-ui</artifactId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
         </dependency>
         <dependency>
             <groupId>com.github.freva</groupId>
