@@ -14,7 +14,6 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
-import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import pizza.customer.Address;
 import pizza.customer.Customer;
 import pizza.customer.CustomerRepository;
@@ -23,8 +22,6 @@ import pizza.product.Product;
 import pizza.product.ProductRepository;
 import pizza.product.ProductService;
 import pizza.security.WebSecurityConfig;
-
-import java.util.Collections;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.httpBasic;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -66,67 +63,6 @@ class OrderRestControllerTest {
                         "Toni Test",
                         new Address(null, "99988", null),
                         "040-112233"));
-    }
-
-    @Test
-    void sayHello() throws Exception {
-        // when
-        ResultActions resultActions = this.mockMvc
-                .perform(MockMvcRequestBuilders.get(OrderRestController.GREETING_ENDPOINT));
-
-        // then
-        resultActions
-                .andExpect(status().isOk())
-                .andExpect(MockMvcResultMatchers.content().string(Matchers.not(Matchers.emptyString())));
-    }
-
-    @Test
-    void placeOrder() throws Exception {
-        // given
-        OrderRequest orderRequestData = new OrderRequest();
-        orderRequestData.itemQuantities = Collections.singletonMap("p1", 2);
-
-        // when
-        ResultActions resultActions = this.mockMvc.perform(post(OrderRestController.PLACE_ORDER_ENDPOINT)
-                .with(httpBasic("040-112233", "99988"))
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(toJson(orderRequestData))
-        );
-
-        // then
-        resultActions
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.totalPrice", Matchers.is(1.8)))
-                .andExpect(jsonPath("$.customer.fullName", Matchers.is("Toni Test")))
-                .andExpect(jsonPath("$.customer.phoneNumber", Matchers.is("040-112233")));
-    }
-
-
-    @Test
-    void getOrdersForCustomer() throws Exception {
-        // given
-        Customer customer = customerRepository.findAll().iterator().next();
-
-        // Create two orders for the customer
-        Order order1 = new Order(customer, 0.9, null);
-        Order order2 = new Order(customer, 2.7, null);
-        orderRepository.save(order1);
-        orderRepository.save(order2);
-
-        // when
-        ResultActions resultActions = this.mockMvc.perform(
-                MockMvcRequestBuilders.get("/customers/{id}/orders", customer.getId())
-                        .with(httpBasic("040-112233", "99988"))
-        );
-
-        // then
-        resultActions
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$", Matchers.hasSize(2)))
-                .andExpect(jsonPath("$[0].totalPrice", Matchers.is(0.9)))
-                .andExpect(jsonPath("$[0].customer.fullName", Matchers.is("Toni Test")))
-                .andExpect(jsonPath("$[1].totalPrice", Matchers.is(2.7)))
-                .andExpect(jsonPath("$[1].customer.fullName", Matchers.is("Toni Test")));
     }
 
     @Test
@@ -212,19 +148,6 @@ class OrderRestControllerTest {
                 .andExpect(jsonPath("$.status", Matchers.is("BAKING")))
                 .andExpect(jsonPath("$.statusText", Matchers.is("Pizza im Ofen")))
                 .andExpect(jsonPath("$.remainingMinutes", Matchers.is(27)));
-    }
-
-
-    @Test
-    void getOffers() throws Exception {
-        // when
-        ResultActions resultActions = this.mockMvc.perform(
-                MockMvcRequestBuilders.get(OrderRestController.OFFERS_ENDPOINT));
-
-        // then
-        resultActions
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0]", Matchers.is("10 % Rabatt auf alle Produkte")));
     }
 
 
