@@ -4,6 +4,7 @@ import tools.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
@@ -17,7 +18,7 @@ import org.springframework.integration.file.inbound.FileReadingMessageSource;
 import org.springframework.integration.file.filters.SimplePatternFileListFilter;
 import org.springframework.messaging.MessageChannel;
 import org.springframework.messaging.MessageHandler;
-import pizza.order.OrderService;
+import org.springframework.transaction.support.TransactionOperations;
 import tools.jackson.core.JacksonException;
 
 import java.io.File;
@@ -60,16 +61,19 @@ public class FileIntegrationConfig {
     @Bean
     @ServiceActivator(inputChannel = "fileChannel")
     @Profile("default | order")
-    public MessageHandler fileWritingMessageHandler(ObjectMapper jsonMapper, OrderService orderService) {
+    public MessageHandler fileWritingMessageHandler(ObjectMapper jsonMapper, ApplicationEventPublisher events,
+                                                    TransactionOperations transactions) {
         return msg -> {
             if (msg.getPayload() instanceof File file) {
                 LOG.debug("Handling message for order file: " + file.getAbsolutePath());
                 try {
                     OrderFileRequest orderFileRequest = jsonMapper.readValue(file, OrderFileRequest.class);
-                    orderService.placeOrder(
+                    // the event publication registry stores the event in this transaction, before the
+                    // file is deleted; the order module places the order after the commit
+                    transactions.executeWithoutResult(_ -> events.publishEvent(new OrderFileReceived(
                             orderFileRequest.phoneNumber,
                             orderFileRequest.productQuantities
-                    );
+                    )));
                 } catch (JacksonException e) {
                     e.printStackTrace();
                 } finally {

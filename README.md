@@ -71,6 +71,8 @@ Jedes Paket direkt unter `pizza` ist ein Anwendungsmodul, auch `pizza.common` un
 
 Der Test prüft die Modulgrenzen (`ApplicationModules.verify()`) und schreibt PlantUML-Diagramme (C4) und je Modul ein Module Canvas nach `pizza-app/target/spring-modulith-docs` (`all-docs.adoc` fasst alles zusammen).
 
+Bestelldateien (siehe unten) gibt `integration` als Event `OrderFileReceived` weiter, `order` legt die Bestellung in `OrderFileListener` an (`@ApplicationModuleListener`: asynchron, nach dem Commit, in eigener Transaktion). Die Event Publication Registry speichert jedes Event in der Tabelle `event_publication` (Liquibase `002-event-publication.sql`); scheitert der Listener, bleibt der Eintrag unvollständig (Status `FAILED`). `OrderFileListenerTest` startet nur `order` und seine direkten Abhängigkeiten (`@ApplicationModuleTest`) und prüft beides mit `Scenario`.
+
 ## Zugangsdaten
 
 Alle Endpunkte außer den unten als „offen“ markierten verlangen HTTP Basic.
@@ -102,6 +104,7 @@ Kunden melden sich mit ihrer Telefonnummer als Benutzername und ihrer Postleitza
 | `GET /web/products/{id}`                                   | Admin   | Produktseite (Thymeleaf)                                                    |
 | `GET /swagger-ui.html`, `GET /v3/api-docs`                 | Admin   | OpenAPI (springdoc 1.x)                                                     |
 | `GET /actuator/health`, `GET /actuator/info`               | Admin   | Actuator                                                                    |
+| `GET /actuator/modulith`                                   | Admin   | Anwendungsmodule und ihre Abhängigkeiten (Spring Modulith)                  |
 
 Beispielaufrufe stehen in [requests.http](requests.http).
 
