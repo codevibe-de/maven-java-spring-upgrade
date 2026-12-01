@@ -61,6 +61,16 @@ Der Lieferzeit-Benchmark läuft ohne Spring:
 ./mvnw -q -pl pizza-app compile exec:java -Dexec.args="200 50" # 200 Bestellungen, 50 ms Latenz
 ```
 
+## Spring Modulith
+
+Jedes Paket direkt unter `pizza` ist ein Anwendungsmodul, auch `pizza.common` und `pizza.importer` aus den beiden Bibliotheks-Modulen. Unterpakete sind intern. `package-info.java` legt fest, wovon ein Modul abhängen darf (`@ApplicationModule(allowedDependencies = …)`); `pizza.common` ist ein offenes Modul.
+
+```bash
+./mvnw -pl pizza-app -am test -Dtest=ModularityTest -Dsurefire.failIfNoSpecifiedTests=false
+```
+
+Der Test prüft die Modulgrenzen (`ApplicationModules.verify()`) und schreibt PlantUML-Diagramme (C4) und je Modul ein Module Canvas nach `pizza-app/target/spring-modulith-docs` (`all-docs.adoc` fasst alles zusammen).
+
 ## Zugangsdaten
 
 Alle Endpunkte außer den unten als „offen“ markierten verlangen HTTP Basic.
