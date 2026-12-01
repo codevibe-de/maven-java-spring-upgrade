@@ -25,10 +25,19 @@
         <springdoc.version>3.2.1</springdoc.version>
         <swagger-annotations.version>2.2.20</swagger-annotations.version>
         <ascii-table.version>1.12.1</ascii-table.version>
+        <spring-modulith.version>2.2.0</spring-modulith.version>
     </properties>
 
     <dependencyManagement>
         <dependencies>
+            <!-- Spring Modulith is not managed by Spring Boot, it brings its own BOM -->
+            <dependency>
+                <groupId>org.springframework.modulith</groupId>
+                <artifactId>spring-modulith-bom</artifactId>
+                <version>${spring-modulith.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
             <!-- third party libraries not managed by Spring Boot -->
             <dependency>
                 <groupId>org.springdoc</groupId>
