@@ -65,6 +65,12 @@ GET http://localhost:8080/delivery/estimates
 Authorization: Basic YWRtaW46cHdk
 X-Correlation-Id: demo-123
 
+### assign a driver to order 1 - gRPC call to pizza-delivery-service (admin)
+
+POST http://localhost:8080/delivery/1/dispatch
+Authorization: Basic YWRtaW46cHdk
+X-Correlation-Id: demo-380
+
 ### GraphQL (admin)
 
 POST http://localhost:8080/graphql

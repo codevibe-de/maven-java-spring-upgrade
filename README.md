@@ -29,6 +29,8 @@ Fachlich ist es ein Pizza-Lieferdienst: Produkte, Kunden, Bestellungen, Preisreg
 | `pizza-bom`             | BOM (`<packaging>bom</packaging>`) mit den Versionen von `pizza-common` und `pizza-importer` für Projekte, die sie nutzen                                                           |
 | `pizza-importer`        | CSV-Import für Produkte als Bibliothek: `ProductRequestData`, `ProductRequestDataCsvConverter` (jackson-dataformat-csv)                                                             |
 | `pizza-app`             | die Spring-Boot-Anwendung mit der gesamten Fachlichkeit in **einem** Modul, nach Paketen geschnitten – Grundlage für Spring Modulith                                                |
+| `pizza-delivery-api`    | gRPC-Vertrag des Lieferdienstes: `src/main/proto/dispatch.proto`, daraus generierte Stubs und Nachrichten, `DispatchHeaders` (Ausblick Tag 3)                                       |
+| `pizza-delivery-service`| eigene Spring-Boot-Anwendung ohne Servlet-Container: gRPC-Server auf Port 9090, teilt Fahrer zu (Ausblick Tag 3)                                                                   |
 
 Pakete in `pizza-app`: `product`, `customer`, `order`, `pricing`, `delivery`, `auth`, `security`, `web`, `integration`, `error`, `xtras` sowie im Wurzelpaket `PizzaApp`, `DataLoader`, `DataLoadRunner` und `LogicRunner`.
 
@@ -61,6 +63,22 @@ Der Lieferzeit-Benchmark läuft ohne Spring:
 ./mvnw -q -pl pizza-app compile exec:java -Dexec.args="200 50" # 200 Bestellungen, 50 ms Latenz
 ```
 
+## Lieferdienst per gRPC (Ausblick)
+
+`pizza-delivery-service` ist eine zweite Spring-Boot-Anwendung mit Spring gRPC (Boot-Starter seit Boot 4.1). `pizza-app` ruft sie über einen generierten Blocking-Stub auf; Ziel und Deadline stehen in `application.properties` (`spring.grpc.client.channel.delivery.*`), die Korrelations-ID geht als Metadata `x-correlation-id` mit.
+
+```bash
+./mvnw package -DskipTests                            # einmal, füllt das Projekt-Repository
+./mvnw -pl pizza-delivery-service spring-boot:run     # Terminal 1: gRPC auf Port 9090
+./mvnw -pl pizza-app spring-boot:run                  # Terminal 2: Port 8080
+curl -s -u '+49 123 456789:40302' -H 'Content-Type: application/json' \
+    -d '{"itemQuantities": {"P-11": 3}}' localhost:8080/orders   # Bestellung 1 anlegen
+curl -s -X POST -u admin:pwd -H 'X-Correlation-Id: demo-380' localhost:8080/delivery/1/dispatch
+grpcurl -plaintext localhost:9090 list                # Reflection ist eingeschaltet
+grpcurl -plaintext -H 'x-correlation-id: cli-1' -d '{"order_id": 1, "postal_code": "97070"}' \
+    localhost:9090 pizza.dispatch.v1.DispatchService/AssignDriver
+```
+
 ## Zugangsdaten
 
 Alle Endpunkte außer den unten als „offen“ markierten verlangen HTTP Basic.
@@ -88,6 +106,7 @@ Kunden melden sich mit ihrer Telefonnummer als Benutzername und ihrer Postleitza
 | `GET /customers`, `GET /customers/{id}`, `POST /customers` | Admin   | Kunden                                                                      |
 | `GET /orders`, `GET /orders/{id}/tracking`                 | Admin   | Bestellungen, Status mit Restzeit                                           |
 | `GET /delivery/estimates`                                  | Admin   | Lieferzeitschätzung aller Bestellungen (Header `X-Correlation-Id` optional) |
+| `POST /delivery/{orderId}/dispatch`                        | Admin   | Fahrer zuteilen per gRPC-Aufruf an `pizza-delivery-service` |
 | `POST /graphql`                                            | Admin   | GraphQL: `products`, `orders`, `order(id)`                                  |
 | `GET /web/products/{id}`                                   | Admin   | Produktseite (Thymeleaf)                                                    |
 | `GET /swagger-ui.html`, `GET /v3/api-docs`                 | Admin   | OpenAPI (springdoc 1.x)                                                     |

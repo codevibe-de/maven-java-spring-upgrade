@@ -22,6 +22,11 @@
                 <artifactId>pizza-importer</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>de.codevibe.pizza</groupId>
+                <artifactId>pizza-delivery-api</artifactId>
+                <version>${project.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 

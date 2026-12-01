@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package pizza.dispatch.v1;
+
+option java_multiple_files = true;
+option java_package = "pizza.dispatch.api";
+
+// Assigns a driver to an order that is ready for delivery.
+service DispatchService {
+  rpc AssignDriver (DispatchRequest) returns (DispatchReply);
+}
+
+message DispatchRequest {
+  int64 order_id = 1;
+  string postal_code = 2;
+}
+
+message DispatchReply {
+  int64 order_id = 1;
+  string driver = 2;
+  int32 eta_minutes = 3;
+  string correlation_id = 4;
+}

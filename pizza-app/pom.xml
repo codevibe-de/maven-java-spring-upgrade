@@ -20,6 +20,10 @@
             <groupId>de.codevibe.pizza</groupId>
             <artifactId>pizza-importer</artifactId>
         </dependency>
+        <dependency>
+            <groupId>de.codevibe.pizza</groupId>
+            <artifactId>pizza-delivery-api</artifactId>
+        </dependency>
 
         <!-- spring boot -->
         <dependency>
@@ -53,6 +57,11 @@
         <dependency>
             <groupId>org.springframework.integration</groupId>
             <artifactId>spring-integration-file</artifactId>
+        </dependency>
+        <!-- gRPC client of pizza-delivery-service, Netty channels -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-grpc-client</artifactId>
         </dependency>
 
         <!-- third party -->

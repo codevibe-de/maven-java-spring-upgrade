@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.1.0 https://maven.apache.org/xsd/maven-4.1.0.xsd">
+
+    <parent/>
+
+    <artifactId>pizza-delivery-api</artifactId>
+    <packaging>jar</packaging>
+
+    <name>Pizza :: Delivery API</name>
+    <description>gRPC contract of the delivery service: the .proto file and the code generated from it</description>
+
+    <dependencies>
+        <!-- versions managed by grpc-bom and protobuf-bom, imported by spring-boot-dependencies -->
+        <dependency>
+            <groupId>io.grpc</groupId>
+            <artifactId>grpc-protobuf</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.grpc</groupId>
+            <artifactId>grpc-stub</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!--
+              Configured by spring-boot-starter-parent: protoc version, the protoc-gen-grpc-java plugin
+              and the "generate" execution. Reads src/main/proto, writes to target/generated-sources.
+            -->
+            <plugin>
+                <groupId>io.github.ascopes</groupId>
+                <artifactId>protobuf-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
