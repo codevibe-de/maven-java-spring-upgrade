@@ -92,10 +92,13 @@ Kunden melden sich mit ihrer Telefonnummer als Benutzername und ihrer Postleitza
 | `GET /web/products/{id}`                                   | Admin   | Produktseite (Thymeleaf)                                                    |
 | `GET /swagger-ui.html`, `GET /v3/api-docs`                 | Admin   | OpenAPI (springdoc 1.x)                                                     |
 | `GET /actuator/health`, `GET /actuator/info`               | Admin   | Actuator                                                                    |
+| `POST /batch/order-import?file=<Datei>`                    | Admin   | Spring-Batch-Import einer Bestelldatei aus `pizza-app/data/import`          |
 
 Beispielaufrufe stehen in [requests.http](requests.http).
 
 Bestellungen lassen sich auch als Datei aufgeben: eine JSON-Datei nach dem Muster von `pizza-app/data/template.json` als `pizza-app/data/order-<irgendwas>.json` ablegen. Spring Integration liest das Verzeichnis alle fünf Sekunden und löscht die Datei nach der Verarbeitung.
+
+Viele Bestellungen auf einmal importiert der Spring-Batch-Job `orderImportJob` aus einer CSV-Datei in `pizza-app/data/import` (`Telefonnummer;Produkt;Menge`, eine Bestellung je Zeile): in Chunks zu fünf Zeilen, fehlerhafte Zeilen werden übersprungen und gezählt, ein abgebrochener Lauf setzt nach dem letzten Commit wieder auf. Gestartet wird er mit `POST /batch/order-import?file=orders-2026-12-02.csv`; derselbe Aufruf startet einen fehlgeschlagenen Lauf neu und wird für einen abgeschlossenen mit 409 abgelehnt. Die Metadaten-Tabellen (`BATCH_*`) legt Spring Boot in der H2-Datenbank an, sie leben nur so lange wie die Anwendung.
 
 ## Herkunft
 

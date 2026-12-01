@@ -74,3 +74,13 @@ Content-Type: application/json
 {
   "query": "{ orders { id totalPrice status customer { fullName } } }"
 }
+
+### order import with Spring Batch: 2 broken lines are skipped (admin)
+
+POST http://localhost:8080/batch/order-import?file=orders-2026-12-02.csv
+Authorization: Basic YWRtaW46cHdk
+
+### order import that fails at line 12 (quantity -2); fix the line and send it again to restart (admin)
+
+POST http://localhost:8080/batch/order-import?file=orders-2026-12-03.csv
+Authorization: Basic YWRtaW46cHdk
