@@ -54,6 +54,16 @@ class DeliveryTimeEstimatorTest {
         assertThat(first).isEqualTo(second);
     }
 
+    @Test
+    void estimateMinutes_worksWithAndWithoutBoundCorrelationId() {
+        // a tool call of an AI model may run outside of an HTTP request: nothing is bound
+        int unbound = estimator.estimateMinutes("97070");
+        int bound = ScopedValue.where(RequestContext.CORRELATION_ID, "abc")
+                .call(() -> estimator.estimateMinutes("97070"));
+
+        assertThat(unbound).isEqualTo(bound).isBetween(20, 34);
+    }
+
     /**
      * Shows why {@link DeliveryTimeEstimator} binds the value again per task: a thread of an
      * ExecutorService, pooled or virtual, does not inherit the scoped value of the submitting call.

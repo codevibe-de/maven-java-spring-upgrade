@@ -140,6 +140,18 @@ public class OrderService {
     }
 
     /**
+     * Calculates what an order would cost right now, without placing it: goods, today's price rules
+     * and the delivery fee. A loyalty discount is not included, it depends on the customer.
+     *
+     * @param productQuantities a mapping of product-ids to their desired quantities
+     * @return the total in EUR
+     */
+    public BigDecimal quoteOrder(Map<String, Integer> productQuantities) {
+        Double goodsTotal = this.productService.getTotalPrice(productQuantities);
+        return PriceCalculator.calculateTotal(BigDecimal.valueOf(goodsTotal), this.deliveryFee, getCurrentPriceRules());
+    }
+
+    /**
      * The price rules valid right now for every customer, in the order they are applied.
      */
     public List<PriceRule> getCurrentPriceRules() {

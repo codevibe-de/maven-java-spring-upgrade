@@ -74,3 +74,33 @@ Content-Type: application/json
 {
   "query": "{ orders { id totalPrice status customer { fullName } } }"
 }
+
+### order assistant (as customer '+49 123 456789'), needs ANTHROPIC_API_KEY in the app's environment
+
+POST http://localhost:8080/assistant
+Authorization: Basic KzQ5IDEyMyA0NTY3ODk6NDAzMDI=
+Content-Type: application/json
+
+{
+  "message": "Was kosten zwei Capricciosa mit Lieferung nach 40302, und wie lange dauert es?"
+}
+
+### MCP server: initialize (admin), the answer carries the header Mcp-Session-Id
+
+POST http://localhost:8080/mcp
+Authorization: Basic YWRtaW46cHdk
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{"jsonrpc": "2.0", "id": 1, "method": "initialize",
+ "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "http-client", "version": "1.0"}}}
+
+### MCP server: list tools, with the session id of initialize
+
+POST http://localhost:8080/mcp
+Authorization: Basic YWRtaW46cHdk
+Content-Type: application/json
+Accept: application/json, text/event-stream
+Mcp-Session-Id: <session id>
+
+{"jsonrpc": "2.0", "id": 2, "method": "tools/list"}

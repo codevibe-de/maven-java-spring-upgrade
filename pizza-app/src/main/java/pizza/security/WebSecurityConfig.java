@@ -8,6 +8,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import pizza.assistant.AssistantController;
 import pizza.auth.MyUserDetailsService;
 import pizza.auth.WhoAmIController;
 import pizza.customer.CustomerService;
@@ -32,6 +33,9 @@ public class WebSecurityConfig {
                         .requestMatchers(POST, OrderRestController.PLACE_ORDER_ENDPOINT).hasRole("CUSTOMER")
                         .requestMatchers(GET, OrderRestController.GET_MANY_FOR_CUSTOMER_ENDPOINT).hasRole("CUSTOMER")
                         .requestMatchers(GET, OrderRestController.GET_LATEST_FOR_CUSTOMER_ENDPOINT).hasRole("CUSTOMER")
+                        // every call costs money at the model provider: customers and admins only
+                        .requestMatchers(POST, AssistantController.ASSISTANT_ENDPOINT).hasAnyRole("CUSTOMER", "ADMIN")
+                        // the MCP server (/mcp) falls under anyRequest: ADMIN only
                         .anyRequest().hasRole("ADMIN"))
                 .httpBasic(withDefaults())
                 .csrf(csrf -> csrf.disable()); // DEV ONLY

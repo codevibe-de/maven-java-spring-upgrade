@@ -16,7 +16,7 @@ public class DeliveryRestController {
 
     public static final String ESTIMATES_ENDPOINT = "/delivery/estimates";
 
-    private static final int PREPARATION_MINUTES = 20;
+    private static final int PREPARATION_MINUTES = DeliveryTimeEstimator.DEFAULT_PREPARATION_MINUTES;
 
     private final OrderService orderService;
     private final DeliveryTimeEstimator deliveryTimeEstimator;

@@ -4,6 +4,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -19,6 +20,11 @@ import java.util.concurrent.Future;
 @Component
 public class DeliveryTimeEstimator {
 
+    /**
+     * Minutes from order to the pizza leaving the shop, used when no better value is known.
+     */
+    public static final int DEFAULT_PREPARATION_MINUTES = 20;
+
     private final TrafficService trafficService;
 
     public DeliveryTimeEstimator(TrafficService trafficService) {
@@ -31,6 +37,25 @@ public class DeliveryTimeEstimator {
                 request.orderId(),
                 request.preparationMinutes() + trafficInfo.delayMinutes(),
                 trafficInfo.correlationId());
+    }
+
+    /**
+     * Estimates the delivery time of a new order to the given postal code.
+     * <p>
+     * Outside of an HTTP request, e.g. in a tool call of an AI model, no correlation id may be
+     * bound: then a new one is bound for this call.
+     *
+     * @return the estimated minutes until delivery
+     */
+    public int estimateMinutes(String postalCode) {
+        var request = new DeliveryRequest(null, postalCode, DEFAULT_PREPARATION_MINUTES);
+        if (RequestContext.getCorrelationId() != null) {
+            return estimate(request).minutes();
+        }
+        return ScopedValue
+                .where(RequestContext.CORRELATION_ID, UUID.randomUUID().toString())
+                .call(() -> estimate(request))
+                .minutes();
     }
 
     public List<DeliveryEstimate> estimateAll(List<DeliveryRequest> requests) {

@@ -92,10 +92,36 @@ Kunden melden sich mit ihrer Telefonnummer als Benutzername und ihrer Postleitza
 | `GET /web/products/{id}`                                   | Admin   | Produktseite (Thymeleaf)                                                    |
 | `GET /swagger-ui.html`, `GET /v3/api-docs`                 | Admin   | OpenAPI (springdoc 1.x)                                                     |
 | `GET /actuator/health`, `GET /actuator/info`               | Admin   | Actuator                                                                    |
+| `POST /assistant`                                          | Kunde, Admin | Bestell-Assistent (Spring AI, Claude), Body `{"message": "…"}`         |
+| `POST /mcp` (auch `GET`, `DELETE`)                         | Admin   | MCP-Server (Streamable HTTP) mit den Tools `search-products`, `order-status`, `current-offers` |
 
 Beispielaufrufe stehen in [requests.http](requests.http).
 
 Bestellungen lassen sich auch als Datei aufgeben: eine JSON-Datei nach dem Muster von `pizza-app/data/template.json` als `pizza-app/data/order-<irgendwas>.json` ablegen. Spring Integration liest das Verzeichnis alle fünf Sekunden und löscht die Datei nach der Verarbeitung.
+
+## Spring AI und MCP (Ausblick)
+
+Ab Branch `360_spring-ai-mcp_solution` enthält `pizza-app` Spring AI 2.1 (BOM `spring-ai-bom`, gebaut gegen Boot 4.2):
+
+- **Bestell-Assistent** `POST /assistant` im Paket `assistant`: ein `ChatClient` mit System-Prompt und den `@Tool`-Methoden aus `AssistantTools` (Speisekarte, Angebote, Preis einer Bestellung, Lieferzeit). Alle Tools lesen nur; bestellen muss der Kunde selbst über `POST /orders`. Modell `claude-sonnet-5-5` (`spring.ai.anthropic.chat.model`).
+- **MCP-Server** unter `/mcp` im Paket `mcp`: die `@McpTool`-Methoden aus `PizzaMcpTools`, Transport Streamable HTTP (`spring.ai.mcp.server.protocol=STREAMABLE`). Der Server braucht keinen API-Key.
+
+Der API-Key kommt nur aus der Umgebung. Ohne Key startet die Anwendung, der MCP-Server läuft, nur der Assistent antwortet mit 503.
+
+```bash
+export ANTHROPIC_API_KEY=…                     # nur für den Assistenten
+./mvnw -pl pizza-app spring-boot:run
+
+curl -u '+49 123 456789:40302' -H 'Content-Type: application/json' \
+     -d '{"message": "Was kosten zwei Capricciosa nach 40302, und wie lange dauert es?"}' \
+     http://localhost:8080/assistant
+
+# Claude Code an den MCP-Server anbinden (Basic Auth admin:pwd, nur für die Schulung)
+claude mcp add --transport http pizza http://localhost:8080/mcp --header "Authorization: Basic YWRtaW46cHdk"
+claude mcp list                                # zeigt, ob die Verbindung steht
+```
+
+In Claude Code heißen die Tools dann `mcp__pizza__search-products` usw. Den Handshake ohne Client zeigen die letzten Einträge in [requests.http](requests.http).
 
 ## Herkunft
 
